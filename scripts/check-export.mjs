@@ -115,6 +115,22 @@ const pageMarkup = route => fs.readFileSync(path.join(root,route,"index.html"),"
 const overview = pageMarkup("");
 const studies = pageMarkup("research").split("<main")[1];
 const visibleHome = overview.split("<main")[1];
+const sliceStudy = pageMarkup("work/slice-os").split('<article class="case-study">')[1];
+const launcher = sliceStudy.match(/<section id="demo".*?<\/section>/s)?.[0];
+assert(launcher && launcher.includes('aria-label="Search apps"'), "Slice OS must open on the launcher");
+for (const label of ["Your apps", "Slice apps", "Shared with you", "New app", "Slice Wiki", "Interview Scheduling"]) {
+  assert(launcher.includes(label), `Missing Slice launcher entry: ${label}`);
+}
+for (const href of ["https://sliceos.app/", "https://github.com/sliceconsultingsu/slice-launcher"]) {
+  assert(sliceStudy.includes(`href="${href}"`), "Missing Slice platform link");
+}
+for (const index of [visibleHome,development,pageMarkup("experience")]) {
+  assert(index.includes("Try the launcher") && index.includes('href="/work/slice-os/#demo"'));
+}
+for (const file of ["workspace-blank-desktop","workspace-desktop","workspace-saved-desktop","share-roles-desktop","history-desktop"]) {
+  assert(fs.statSync(path.join(root, "showcase/slice", file + ".png")).size > 1000, "Missing Slice screen: " + file);
+}
+console.log("Checked Slice OS launcher, app examples, screenshots and links.");
 const award = visibleHome.indexOf("Cloudflare Global Intern Hackathon");
 assert(award >= 0 && award < visibleHome.indexOf('id="experience"'), "Lead with the Cloudflare award");
 assert(visibleHome.includes("Winner · 2026") && visibleHome.includes('href="/work/flarenet/"'));

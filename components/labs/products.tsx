@@ -3,44 +3,6 @@
 import { useState } from "react";
 import { Choice, Result, Slider } from "./controls";
 
-const screens = [
-  [
-    "Search",
-    "search-desktop",
-    "A consultant searches for “rubric.” The results include the interview guide as well as the rubric itself.",
-  ],
-  [
-    "Read",
-    "page-desktop",
-    "The interview guide links to the scoring rubric and training notes. Backlinks show where else this page is used.",
-  ],
-  ["History", "history-desktop", "The page has two versions. A reader can tell who made the change and when."],
-  ["Connections", "wiki", "The graph shows how related notes connect through a shared page."],
-  [
-    "Scheduling",
-    "scheduling",
-    "In the second app a coordinator checks the proposed slot against the candidate’s words before approving a booking.",
-  ],
-];
-
-export function SliceTour() {
-  const [step, set] = useState(0);
-  const [, file, description] = screens[step];
-  return (
-    <>
-      <Choice label="Product tour" options={screens.map((s) => s[0])} index={step} onPick={set} />
-      <a className="tour-image" href={`/showcase/${file}.png`} aria-label="Enlarge current screenshot">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/showcase/${file}.png`} alt={description} width="1440" height="900" />
-      </a>
-      <p aria-live="polite">{description}</p>
-      <button className="action" onClick={() => set((step + 1) % screens.length)}>
-        {step === 4 ? "Restart tour" : "Next screen →"}
-      </button>
-    </>
-  );
-}
-
 export function Nightshift() {
   const [checks, set] = useState([true, false, true, true]);
   const labels = [

@@ -5,19 +5,20 @@ type Essay = { headline: string; opening: Chapter; analysis: Chapter; next: stri
 
 export const articles: Record<string, Essay> = {
   "slice-os": {
-    headline: "Building an operating system for a consulting firm",
+    headline: "Building an app launcher for Slice Consulting",
     opening: [
-      "The first week on a new team",
-      "A consultant preparing for a first interview needs three things. Which questions should I ask? How do we score the answers? Who can be in the room? The answers live in different places, and the people who knew last semester’s process may already have graduated.",
-      "A chatbot could answer the first question from an old document and sound perfectly convincing. A shared drive could hold the right document without explaining why it matters. I wanted a new team member to be able to follow a decision from a written rule to the place where the work actually happens.",
-      "That shaped my role at Slice. I led the platform work and built two apps that put the idea under pressure. The wiki asks how a person and an agent can share a source of truth. The scheduler asks where the agent’s authority should end once an action affects another person.",
+      "The second person to use an app",
+      "Imagine a consultant builds an interview scheduler with an AI agent. It runs on their laptop. The next morning, someone else has interviews to schedule. Where do they find the tool? Which version should they use? And when the original author graduates, who can change it?",
+      "I led the product and engineering work on Slice OS to give those questions a common answer. The app launcher is the front door. A consultant signs in once and sees the apps they own, the ones colleagues have shared with them and the ones available to the whole firm.",
+      "I wanted finding a tool to work even when you don’t know its name. A new recruiter can search descriptions or filter by Recruiting. An owner can tag the same app for several kinds of work, so it appears wherever a teammate would think to look. Opening a tile takes members straight into the app, with a way back to the launcher.",
     ],
     analysis: [
-      "Following one reply through the system",
-      "Consider a candidate who says they’re free “anything after 3 next week.” One example in our original requirements treated that as enough information to offer an interview. The confidence rules deducted 0.20 because the time omitted AM or PM. The same reply could enter two different workflows depending on which part of the brief an engineer read.",
+      "Where the platform hands off to the app",
+      "The launcher decides who can open Interview Scheduling. The app still has to decide when it has enough information to propose an interview. I tested that boundary with fictional replies in a local copy of the platform. Live email and calendar delivery still need validation.",
+      "Consider a candidate who replies, “Anything after 3 next week.” One example in our original requirements treated that as enough information to offer an interview. The confidence rules deducted 0.20 because the time omitted AM or PM. The same reply could enter two different workflows depending on which part of the brief an engineer read.",
       "I chose the review path and captured that discrepancy in a test. The assistant preserves the supporting phrase alongside the extracted window. Scheduling code can then normalize times, check whether the panel’s availability is fresh and find overlapping slots. The coordinator still gets to read the words that produced the suggestion.",
       "This division also changes how I would diagnose a bad offer. If the assistant read the sentence incorrectly, I can inspect the extraction. If the interpretation is sound but calendars conflict, I can replay the time calculation. If the right slot appears and the wrong email goes out, I need to examine the approval and delivery history.",
-      "The next product question is how much work the tool saves across a full recruiting round. I would track the share of interpretations people correct, time from reply to approved offer and how often a booking has to be reopened. Counting the tools tells me what an agent can reach. Those measures would tell me whether consultants actually benefit.",
+      "For the scheduler, I would measure corrections and time from reply to an approved offer. For the launcher, I care about a different outcome. How often does someone other than the author open a new app, come back to it and keep it useful across a semester change? Those are the measures I would use to test whether the firm actually inherits the work.",
     ],
     next: "knowledge-base",
   },

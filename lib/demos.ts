@@ -1,8 +1,8 @@
 export const demos: Record<string, [string, string, string]> = {
   "slice-os": [
-    "Take the tour",
-    "Product tour · sample workspace",
-    "Follow a recruiting team through two Slice OS apps. Select a screen or enlarge it for a closer look.",
+    "Try the launcher",
+    "App launcher · interactive demo",
+    "Search for an app, open a tile or try creating your own. This sample workspace runs in your browser and uses fictional data.",
   ],
   "agent-harnesses": [
     "Try the checks",
