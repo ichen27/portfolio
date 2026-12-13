@@ -16,8 +16,8 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   const item = allWork.find(entry => entry.slug === slug);
   if (!item) notFound();
   const section = cloudflare.includes(item) ? "Experience"
-    : developmentWork.includes(item) ? "Development" : "Research";
-  const sectionHref = `/${section.toLowerCase()}/`;
+    : developmentWork.includes(item) ? "Projects" : "Research";
+  const sectionHref = section === "Projects" ? "/development/" : `/${section.toLowerCase()}/`;
   return (
     <PortfolioShell active={section}><article className="case-study">
       <nav aria-label="Breadcrumb"><Link href={sectionHref}>← {section}</Link></nav>

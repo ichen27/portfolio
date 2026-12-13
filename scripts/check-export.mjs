@@ -100,7 +100,7 @@ for(const c of categories) {
  assert.equal(rows.reduce((n,r)=>n+r.solved,0),c.solved);
  assert.equal(rows.reduce((n,r)=>n+r.attempts,0),c.attempts);
 }
-for(const [route,label] of [["research","Research"],["development","Development"],["experience","Experience"],["about","About me"]]) {
+for(const [route,label] of [["research","Research"],["development","Projects"],["experience","Experience"],["about","About me"]]) {
  const html=fs.readFileSync(path.join(root,route,"index.html"),"utf8");
  assert(html.includes('aria-current="page"') && html.includes(label));
  assert(html.includes(`href="/${route}/"`));
@@ -113,6 +113,21 @@ console.log("Compared 60 runtime runs, 11 official problem categories, and verif
 const pageMarkup = route => fs.readFileSync(path.join(root,route,"index.html"),"utf8").split("</main>")[0].replaceAll("<!-- -->","");
 const overview = pageMarkup("");
 const studies = pageMarkup("research");
+const dialog = overview.match(/<dialog .*?<\/dialog>/s)?.[0];
+assert(dialog && overview.includes('aria-keyshortcuts="Meta+k Control+k"'));
+assert(overview.includes('aria-label="Toggle light and dark mode"'));
+assert.equal(overview.match(/<details>/g)?.length, 3);
+for (const slug of fs.readdirSync(path.join(root, "work"))) {
+  assert(dialog.includes(`href="/work/${slug}/"`), `Missing search entry for ${slug}`);
+}
+const calendar = JSON.parse(fs.readFileSync("lib/activity.json", "utf8"));
+assert.equal(new Date(calendar.start).getUTCDay(), 0);
+assert.equal(calendar.days.length, 1 + (Date.parse(calendar.end) - Date.parse(calendar.start)) / 86400000);
+assert(calendar.days.length >= 365 && calendar.days.length <= 371);
+assert(calendar.days.every(([count, level]) => Number.isInteger(count) && count >= 0 && Number.isInteger(level) && level >= 0 && level <= 4));
+assert.equal(calendar.days.reduce((sum,[count]) => sum + count, 0), calendar.total);
+assert.deepEqual([...overview.matchAll(/data-level="(\d)"/g)].map(m => Number(m[1])), calendar.days.map(([, level]) => level));
+console.log("Verified profile controls, all search destinations and the public activity snapshot.");
 for (const id of ["work", "research", "development", "experience", "about"]) {
   assert(overview.includes(`id="${id}"`), `Missing homepage section #${id}`);
 }

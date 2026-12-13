@@ -12,7 +12,10 @@ npm run build
 npm run test:export
 ```
 
-The homepage introduces Ivan and features a study, a software project, selected roles and a personal note.
+The homepage pairs a short profile with expandable roles, a research comparison, two project demos and a personal note. The portrait loads from Ivan’s public GitHub profile and falls back to initials. The theme switch saves the reader’s preference on this device. Press ⌘K or Ctrl+K to search by title, topic or URL keyword, then use the arrow keys and Enter to open a result.
+
+The contribution calendar uses a dated public snapshot in `lib/activity.json`. Run `node scripts/update-activity.mjs` from the project root to refresh it before building. The script verifies the date range and total against GitHub before writing. The build itself needs no GitHub connection.
+
 The full collections live at `/research/`, `/development/`, `/experience/` and `/about/`.
 `components/portfolio-shell.tsx` handles navigation. Edit study and project content in `lib/work.ts` and roles in `lib/experience.ts`.
 `components/research-figure.tsx` renders compact comparisons at build time from the published records in `public/artifacts/`.

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { developmentWork } from "@/lib/work";
 import { PortfolioShell } from "@/components/portfolio-shell";
-export const metadata = { title: "Development — Ivan Chen" };
+export const metadata = { title: "Projects — Ivan Chen" };
 export default function DevelopmentPage() {
-  return <PortfolioShell active="Development">
-    <header className="page-intro"><h1>Development</h1><p>Applications and systems I’m building: from tools I use myself to housing discovery and software for my parents’ restaurant.</p></header>
+  return <PortfolioShell active="Projects">
+    <header className="page-intro"><h1>Projects</h1><p>I build software for everyday problems, from finding a sublet in Syracuse to taking phone orders at my parents’ restaurant.</p></header>
     <section id="development" aria-label="Development projects" className="project-list">
       {developmentWork.map(item => <article className="project-entry" key={item.slug}>
         {item.image && <figure className="project-image">
