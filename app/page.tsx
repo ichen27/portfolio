@@ -15,7 +15,10 @@ export default function HomePage() {
         <div>
           <h1>I study computer science at Syracuse University.</h1>
           <p>I design coding challenges for AI agents at <Link href="/work/handshake-benchmarks/">Handshake AI</Link>. I’ve built <Link href="/work/cloudflare-forecasting/">forecasting tools for Cloudflare</Link> and a <Link href="#development">phone ordering demo for my parents’ restaurant</Link>.</p>
-          <ContactLinks />
+          <div className="home-links">
+            <ContactLinks />
+            <Link href="/book/">Flip through the book →</Link>
+          </div>
         </div>
         <TorusKnot />
       </header>

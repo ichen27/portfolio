@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="#244735" viewBox="0 0 350 265" role="img" aria-label="Illustration of a telephone receiver and a restaurant ticket">
+<g transform="rotate(10 215 141)">
+<path fill="#fcf1d5" d="M137 30H295V230L286 224 277 230 268 224 259 230 250 224 241 230 232 224 223 230 214 224 205 230 196 224 187 230 178 224 169 230 160 224 151 230 137 224Z"/>
+<g fill="#183c32" font-family="monospace" text-anchor="middle">
+<text x="216" y="68" font-size="23" font-weight="bold" letter-spacing="1">FAR EAST</text>
+<text x="216" y="86" font-size="10" letter-spacing="2">PICKUP ORDER</text>
+<text x="216" y="198" font-size="13" letter-spacing="1">THANK YOU</text></g>
+<path d="M153 99H279M153 173H279" stroke="#183c32" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M165 115H235M248 115H276M165 129H215M248 129H276M165 145H226M248 145H276" stroke="#183c32" stroke-width="4"/>
+</g>
+<path d="M129 218C139 253 93 264 95 240S134 229 114 246C88 270 70 228 48 251" stroke="#fa7a51" fill="none" stroke-width="5"/>
+<g transform="rotate(-18 105 130)" fill="#fa7a51" stroke="#183c32" stroke-linejoin="round" stroke-width="3">
+<path d="M125 13C66 3 36 56 36 126S62 245 122 241L131 184Q77 191 79 125T132 67Z"/>
+<rect x="101" y="11" width="46" height="65" rx="12"/><rect x="106" y="178" width="46" height="66" rx="12"/>
+<path d="M120 12V75M126 179V242M48 121Q45 69 78 40M48 128V140" stroke-width="2" fill="none"/>
+</g>
+<path d="M91 36L80 10M75 47L46 31M67 65L33 63" fill="none" stroke="#fcf1d5" stroke-width="4" stroke-linecap="round"/>
+</svg>

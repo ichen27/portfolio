@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 446" fill="none">
+<title>A gold sun over the pines and a red flag on the green</title>
+<defs>
+  <g id="fir" fill="currentColor">
+    <path d="M-1 0l2 -110 2 110zM0 -126l-4 21 2 -2 -6 16 5 -4 -10 18 6 -2 -10 13 8 -4 -12 21 8 -2 -12 17 9 -2 -14 16 16 -5 -5 6 14 -4 -1 5 7 -5 19 6 -5 -7 17 6 -16 -18 12 5 -16 -23 10 4 -13 -19 7 3 -10 -15 5 4 -8 -19 4 4 -6 -18 3 1z"/>
+  </g>
+  <g id="woods">
+    <use xlink:href="#fir" transform="translate(0 6) scale(.21 .29)"/><use xlink:href="#fir" transform="translate(9 2) scale(.16 .22)"/>
+    <use xlink:href="#fir" transform="translate(16 6) scale(.22 .38)"/><use xlink:href="#fir" transform="translate(26 7) scale(.15 .26)"/>
+    <use xlink:href="#fir" transform="translate(35 8) scale(.23 .32)"/><use xlink:href="#fir" transform="translate(42 6) scale(.18 .4)"/>
+    <use xlink:href="#fir" transform="translate(54 8) scale(.28 .49)"/><use xlink:href="#fir" transform="translate(64 6) scale(.21 .31)"/>
+    <use xlink:href="#fir" transform="translate(74 7) scale(.2 .41)"/><use xlink:href="#fir" transform="translate(85 8) scale(.23 .34)"/>
+  </g>
+  <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(58)">
+    <path d="M0 0V4" stroke="#102e26" stroke-opacity=".5" stroke-width="1.5"/>
+  </pattern>
+  <pattern id="sun" width="5" height="5" patternUnits="userSpaceOnUse">
+    <rect width="5" height="5" fill="#e6b65f"/><path d="M0 0H5" stroke="#f7dc91" opacity=".7"/>
+  </pattern>
+</defs>
+<circle cx="414" cy="99" r="65" fill="url(#sun)"/>
+<g stroke="#ddcd95" stroke-width="1.4" stroke-linecap="round">
+  <path d="M317 60q8 -3 15 4 3 -7 11 -8M278 44q5 -1 10 3 2 -5 8 -6M298 81q6 -2 11 2 4 -6 9 -6"/>
+</g>
+<path fill="#537061" d="M0 147L47 116 89 110 120 89 143 88 182 112 211 107 255 128 302 103 314 105 331 92 347 98 382 84 426 115 460 111 498 82 600 54V240H0Z"/>
+<path fill="url(#hatch)" d="M0 147L120 89 177 114 143 104 110 141 88 136 49 157ZM174 164L331 92 323 109 353 107 382 84 395 98 364 134 391 121 481 172Z"/>
+<path fill="#829075" d="M0 116Q93 117 204 161Q288 134 355 148Q417 155 469 128T600 97V232H0Z"/>
+<g color="#335949">
+  <use xlink:href="#woods" transform="translate(0 174)"/><use xlink:href="#woods" transform="translate(88 185) scale(1.1 .78)"/>
+  <use xlink:href="#woods" transform="translate(186 192) scale(1 .63)"/><use xlink:href="#woods" transform="translate(275 194) scale(1.2 .55)"/>
+  <use xlink:href="#woods" transform="translate(381 183) scale(1 .8)"/><use xlink:href="#woods" transform="translate(467 165) scale(1.2)"/>
+  <use xlink:href="#woods" transform="translate(567 163)"/>
+</g>
+<path fill="#335949" d="M0 155Q264 213 600 137V304H0Z"/>
+<path fill="#9ba474" d="M0 207Q110 173 309 204Q427 177 600 186V370H0Z"/>
+<path fill="#c5c48a" d="M396 196Q202 206 296 222C499 255 257 271 142 306L75 300C226 264 455 258 263 222Q178 198 396 196Z"/>
+<path fill="#436849" d="M0 184Q118 169 290 248Q58 212 0 290ZM600 176Q241 195 447 235L600 259Z"/>
+<g color="#173b31">
+  <use xlink:href="#fir" transform="translate(168 221) scale(.9 1)"/>
+  <use xlink:href="#fir" transform="translate(121 214) scale(.84 1.4)"/>
+  <use xlink:href="#fir" transform="translate(78 216) scale(1.5 1.15)"/>
+  <use xlink:href="#fir" transform="translate(30 212) scale(1.26 1.6)"/>
+  <use xlink:href="#fir" transform="translate(526 212) scale(1.1 1.3)"/>
+  <use xlink:href="#fir" transform="translate(483 219) scale(.85 .9)"/>
+  <use xlink:href="#fir" transform="translate(593 219) scale(1.55 1.8)"/>
+</g>
+<path fill="#173b31" d="M0 195Q170 196 316 269Q97 220 0 271ZM600 202Q504 182 375 230Q505 200 600 250Z"/>
+<path fill="#5b7950" d="M0 220Q201 222 320 271Q451 204 600 228V446H0Z"/>
+<path fill="url(#hatch)" d="M0 220Q201 222 320 271Q451 204 600 228V285H0Z"/>
+<path fill="#c9c88c" d="M38 303C126 264 288 286 365 252C456 218 587 253 579 286C570 317 434 305 360 336C250 375 73 355 38 303Z"/>
+<path fill="#f1dfb2" d="M24 266Q58 235 156 252C247 273 129 254 93 270Q21 297 24 266ZM472 320Q484 307 546 302Q598 299 560 326Q511 348 505 332Z"/>
+<path fill="#2f5740" d="M0 274C125 299 212 371 364 335Q529 294 600 340V446H0Z"/>
+<path fill="#17382d" d="M0 303Q168 424 401 348Q540 304 600 357V446H0Z"/>
+<path fill="url(#hatch)" d="M0 346Q225 423 467 343Q521 330 600 370V446H0Z"/>
+<ellipse fill="#122e24" cx="373" cy="286" rx="10" ry="2.4"/>
+<path stroke="#395036" stroke-width="2" d="M373 286L282 303"/>
+<path stroke="#192f24" stroke-width="3.4" d="M373 286V152"/>
+<path stroke="#f5edd9" stroke-width="2" d="M373 211V153M373 267V242"/>
+<path fill="#dd5833" d="M374 151C403 149 419 169 445 166Q411 179 374 183Z"/>
+<path fill="#b44024" d="M374 182L413 169 445 166Z"/>
+</svg>
