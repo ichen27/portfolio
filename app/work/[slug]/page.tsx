@@ -68,6 +68,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
               {hasDemo ? <SlidersHorizontal size={15} /> : <Play size={15} />} {demoLabel(slug)}
             </a>
             <a href="#article">Read article ↓</a>
+            {slug === "slice-os" && <a href="https://sliceos.app/">Visit Slice OS ↗</a>}
             {slug === "clearflow" && (
               <a href="https://github.com/ichen27/clearflow/releases/latest">Get the Mac app ↗</a>
             )}
@@ -75,7 +76,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
             {source && (
               <a href={source.href}>
                 {slug === "slice-os"
-                  ? "Wiki source"
+                  ? "Launcher source"
                   : slug === "cad-application"
                     ? "Run the alpha"
                     : slug === "vision-training"

@@ -48,6 +48,8 @@ Each of the 20 entries at `/work/<slug>/` has a direct `#demo` link and an `#art
 
 Choose a clip in `lib/clips.ts` or register an interactive example in `lib/demos.ts` and `components/project-demo.tsx`. Components in `components/labs/` handle the controls. Keep sample data clearly labeled and pass only public values to the browser. The SwingScope calculator is a separate static example at `/showcase/flight/`.
 
+The [Slice OS demo](/components/labs/slice-launcher.tsx) uses a local sample catalog and real project screenshots. Search for “rubric” and open the wiki. Return to the launcher, choose New app and try the sample counter. After making it live, check that it appears in Your apps and stays out of Slice apps until shared. Reset the demo or reload to remove it.
+
 After building, run `npm run test:export`. Follow a direct demo link from each index, check the controls and article contents menu, then use the related article link. Try a narrow mobile viewport and both color themes.
 
 The static export includes `public/resume.pdf`. Edit and regenerate it with `python3 scripts/render-resume.py` using ReportLab and licensed Arial regular and bold TrueType fonts. The script defaults to the macOS supplemental font directory. Set `RESUME_FONTS` to a directory containing `Arial.ttf` and `Arial Bold.ttf` on other systems. Check the resulting one-page PDF and links before publishing. The site build reads the checked-in PDF directly.

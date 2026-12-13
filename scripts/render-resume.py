@@ -78,8 +78,8 @@ entry("Cloudflare", "Product Manager Intern", "May – Aug 2026",
       "Led the roadmap for internal AI tools. Built a shared data layer with a Model Context Protocol (MCP) interface so agents could query data across teams and use the results in multi-step workflows.",
       "Combined historical rates and language model analysis of account notes in a sales forecasting tool. Kept baseline estimates visible alongside reviewer changes.")
 entry("Slice Consulting", "AI Project Manager", "Feb 2025 – Present",
-      "Led development of Slice OS, an internal platform with shared libraries, automated code checks and deployment pipelines. Wrote a reusable skill to guide agents through the firm’s tools and knowledge.",
-      "Built 23 agent tools across a versioned Markdown wiki and an interview scheduler. Designed approval steps for proposed emails and bookings and tested the scheduling flow with simulated replies.")
+      "Led development of Slice OS, an app launcher where consultants build tools with AI agents, preview changes and share apps across the firm. Built version history and role-based access for member apps.",
+      "Built 23 agent tools across a versioned Markdown wiki and an interview scheduler. Designed approval steps for proposed emails and bookings and tested the scheduling flow with simulated replies.", url="https://ivanzhchen.com/work/slice-os/#demo")
 entry("Handshake AI", "AI Coding Fellow", "Jan – Aug 2026",
       "Designed coding tasks, reference solutions and reproducible evaluations for reinforcement learning datasets. Earned a 98% code-quality rating across 80+ merge requests.",
       "Analyzed 85 attempts on 17 archived tasks and studied how changing the scope of evidence affected coding agents.")

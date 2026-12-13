@@ -36,7 +36,7 @@ export default function HomePage() {
         <Award />
         <ul className="intro-notes">
           <li>I build <Link href="/work/agent-harnesses/">agent harnesses</Link> and design <Link href="/work/handshake-benchmarks/">coding evaluations</Link> to find out where agents fail.</li>
-          <li>I lead <Link href="/work/slice-os/">Slice OS</Link> and train models for <Link href="/work/understudy/">robotics</Link> and <Link href="/work/swingscope/">golf simulation</Link>.</li>
+          <li>I lead <Link href="/work/slice-os/">Slice OS</Link>, an app launcher for my consulting firm, and train models for <Link href="/work/understudy/">robotics</Link> and <Link href="/work/swingscope/">golf simulation</Link>.</li>
         </ul>
         <section id="experience">
           <div className="section-heading"><h2>Experience</h2><Link href="/experience/">All roles →</Link></div>
