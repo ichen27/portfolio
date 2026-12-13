@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { BookOpen, ChevronDown, Cloud, Handshake, Layers, MapPin } from "lucide-react";
-import { developmentWork, researchWork } from "@/lib/work";
+import benchmarks from "@/public/artifacts/handshake-benchmarks.json";
+import { Award } from "@/components/award";
+import { Practice } from "@/components/practice";
+import { SelectedWork } from "@/components/selected-work";
+import { researchWork } from "@/lib/work";
 import { experience } from "@/lib/experience";
 import { ContactLinks, PortfolioShell } from "@/components/portfolio-shell";
 import { Portrait } from "@/components/site-tools";
@@ -10,13 +14,8 @@ import { Study } from "@/components/study";
 const roles = [
   { company: "Cloudflare", icon: Cloud, href: "/work/cloudflare-forecasting/", link: "Forecasting case study" },
   { company: "Handshake AI", icon: Handshake, href: "/work/handshake-benchmarks/", link: "Benchmark results" },
-  { company: "Slice Consulting", icon: Layers, href: "/experience/", link: "Full experience" },
+  { company: "Slice Consulting", icon: Layers, href: "/work/slice-os/", link: "Inside Slice OS" },
 ];
-const projects = [
-  { slug: "restaurant-ordering", title: "Far East", description: "A phone ordering demo for my parents’ restaurant. It checks the menu and sends a ticket to the kitchen." },
-  { slug: "clearflow", title: "ClearFlow", description: "A macOS dictation app that transcribes speech locally and types the result into the active app." },
-];
-
 export default function HomePage() {
   return (
     <PortfolioShell active="Home">
@@ -24,7 +23,7 @@ export default function HomePage() {
         <Portrait />
         <div className="profile-copy">
           <div className="profile-name"><h1>Ivan Chen</h1><a href="https://github.com/ichen27">@ichen27</a></div>
-          <p><MapPin size={14}/>Computer science at Syracuse University</p>
+          <p><MapPin size={14}/>Syracuse University · CS ’27</p>
           <ContactLinks />
         </div>
         <Link href="/book/" className="course" aria-label="Open the illustrated portfolio book">
@@ -34,10 +33,10 @@ export default function HomePage() {
         </Link>
       </header>
       <div className="overview">
+        <Award />
         <ul className="intro-notes">
-          <li>I design coding challenges at <Link href="/work/handshake-benchmarks/">Handshake AI</Link> to find out where agents go wrong.</li>
-          <li>At <Link href="/work/cloudflare-forecasting/">Cloudflare</Link>, I worked on forecasting tools for the Professional Services team.</li>
-          <li>I built a phone ordering demo for <Link href="/work/restaurant-ordering/">my parents’ restaurant</Link>.</li>
+          <li>I build <Link href="/work/agent-harnesses/">agent harnesses</Link> and design <Link href="/work/handshake-benchmarks/">coding evaluations</Link> to find out where agents fail.</li>
+          <li>I lead <Link href="/work/slice-os/">Slice OS</Link> and train models for <Link href="/work/understudy/">robotics</Link> and <Link href="/work/swingscope/">golf simulation</Link>.</li>
         </ul>
         <section id="experience">
           <div className="section-heading"><h2>Experience</h2><Link href="/experience/">All roles →</Link></div>
@@ -58,40 +57,35 @@ export default function HomePage() {
             })}
           </div>
         </section>
+        <section id="development">
+          <div className="section-heading"><h2>Selected projects</h2><Link href="/development/">All projects →</Link></div>
+          <SelectedWork />
+          <Link className="more-work" href="/work/restaurant-ordering/">
+            <strong>Mei.ai</strong><span>Watch a voice agent turn a call into a kitchen ticket for my parents’ restaurant.</span><span>→</span>
+          </Link>
+          <Link className="more-work" href="/work/clearflow/">
+            <strong>ClearFlow</strong><span>Local speech recognition and dictation for macOS.</span><span>→</span>
+          </Link>
+        </section>
         <section id="research">
           <span id="work" aria-hidden="true" />
-          <div className="section-heading"><h2>Research</h2><Link href="/research/">All studies →</Link></div>
+          <div className="section-heading"><h2>Agent evaluations</h2><Link href="/research/">All studies →</Link></div>
           <Study item={researchWork[0]} />
-        </section>
-        <section id="development">
-          <div className="section-heading"><h2>Projects</h2><Link href="/development/">All projects →</Link></div>
-          <div className="projects">
-            {projects.map(({slug, title, description}) => {
-              const item = developmentWork.find(entry => entry.slug === slug)!;
-              const image = item.image!;
-              return (
-                <article key={slug}>
-                  <Link href={`/work/${slug}/`}>
-                    <span className="project-preview">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={image.src} alt={image.alt} loading="lazy" width={image.width} height={image.height} />
-                    </span>
-                    <h3>{title} ↗</h3>
-                  </Link>
-                  <p>{description}</p>
-                  <a href={item.links![0].href}>Source code ↗<span className="sr-only"> for {title}</span></a>
-                </article>
-              );
-            })}
-          </div>
+          <Link className="more-work" href="/work/handshake-benchmarks/">
+            <strong>Official trials</strong><span>{benchmarks.tasks} archived tasks · {benchmarks.attempts} attempts · {benchmarks.solved} solves</span><span>→</span>
+          </Link>
+          <Link className="more-work" href="/work/decision-models/">
+            <strong>Agent decisions</strong><span>60 runs across 10 use cases · cost, latency and correctness</span><span>→</span>
+          </Link>
         </section>
         <section>
-          <div className="section-heading"><h2>GitHub activity</h2><a href="https://github.com/ichen27">View profile ↗</a></div>
+          <div className="section-heading"><h2>Engineering practice</h2><a href="https://github.com/ichen27">GitHub ↗</a></div>
+          <Practice />
           <Activity />
         </section>
         <section id="about">
           <div className="section-heading"><h2>Outside of work</h2><Link href="/about/">About me →</Link></div>
-          <p className="personal">I picked up golf in 2024 and reached a 15 handicap two years later. My <Link href="/book/">portfolio book</Link> has a little of that story on the cover.</p>
+          <p className="personal">I picked up golf in 2024 and reached a 15 handicap two years later. Now I’m trying to <Link href="/work/swingscope/">measure a golf shot</Link> with just my phone.</p>
         </section>
       </div>
     </PortfolioShell>

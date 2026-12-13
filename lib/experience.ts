@@ -1,8 +1,8 @@
 export const experience = [
-  ["Cloudflare", "Product Manager", "May–Aug 2026", "Internal analytics and forecasting tools for Professional Services."],
-  ["Handshake AI", "AI Fellow", "2026–present", "Coding-agent benchmarks, reference solutions, and reproducible evaluation."],
-  ["Slice Consulting", "Technical Project Manager", "2025–present", "Leading a four-person team building internal software and AI integrations."],
-  ["Advance Student Resource Systems", "Software Engineering Intern", "2025–2026", "Reporting, surveys, data visualization, and LLM-assisted insights."],
-  ["Rebellion Research", "Quantitative Research Intern", "2025", "Model fine-tuning and data pipelines for quantitative research."],
-  ["TalkMeUp AI", "AI Engineering Intern", "2025", "Led a six-engineer team working on AI-native platform architecture."],
+  ["Cloudflare", "Product Manager Intern", "May–Aug 2026", "I led the roadmap for internal AI tools and built a shared data layer that agents could query through MCP. For sales forecasting, I combined historical rates with judgment from account notes and kept the baseline visible to reviewers."],
+  ["Handshake AI", "AI Coding Fellow", "Jan–Aug 2026", "I designed coding tasks, wrote reference solutions and built reproducible evaluations for coding agents. My tasks covered software engineering, ML, data processing, optimization and compilers. I earned a 98% code-quality rating across 80+ merge requests."],
+  ["Slice Consulting", "AI Project Manager", "Feb 2025–present", "I led development of Slice OS, our internal software platform. I built tools that let consultants and their agents search firm knowledge, update shared pages and coordinate interviews."],
+  ["Advance Student Resource Systems", "Software Engineering Intern", "Oct 2025–May 2026", "I worked with stakeholders to build a full-stack reporting app. Customers could define reports from survey responses, inspect trends and generate written insights from calculated metrics."],
+  ["Rebellion Research", "Quantitative Research Intern", "Aug–Oct 2025", "I built pipelines for price histories and SEC filings, combined news with market features and built a research agent that presented signals for human review."],
+  ["TalkMeUp AI", "Software Engineering Intern", "May–Aug 2025", "I led six engineers through a platform refactor for real-time AI interactions. I built a conversational agent with tool use, retrieval and memory across turns."],
 ];

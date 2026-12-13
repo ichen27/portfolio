@@ -189,8 +189,8 @@ details:nth-child(2) .emblem svg {fill:none;stroke-width:2;}
 .overview .research-row {border:0;}
 .research-links {gap:10px 18px;flex-wrap:wrap;font-size:13px;}
 .research-links a,.read-link,.case-study a,.small-links a {text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent);}
-.research-row h3 a,.project-copy h2 a,.projects h3 {color:var(--ink);}
-.project-copy h2 {font-size:23px;margin-bottom:8px;}
+.research-row h3 a,.project-copy h3 a,.projects h3 {color:var(--ink);}
+.project-copy h3 {font-size:23px;margin-bottom:8px;}
 .case-study figure a {display:block;cursor:zoom-in;}
 .case-study figure img,.research-row img {background:#fff;}
 .case-study nav,.data-link {font-size:14px;}
@@ -200,7 +200,6 @@ details:nth-child(2) .emblem svg {fill:none;stroke-width:2;}
 .project-preview img {display:block;width:100%;border-radius:5px;box-shadow:0 3px 15px #0003;}
 .projects h3 {margin:12px 0 4px;font-size:17px;}
 .projects p {font-size:14px;color:var(--muted);line-height:1.5;}
-.projects article>a:last-child {font-size:13px;display:inline-block;margin-top:8px;}
 .calendar {padding:24px 0;}
 .contributions {display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:clamp(1px,.32vw,3px);}
 .contributions span {aspect-ratio:1;border-radius:2px;background:var(--empty);}
@@ -267,3 +266,68 @@ details:nth-child(2) .emblem svg {fill:none;stroke-width:2;}
   .dots {display:none;}
 }
 @media(prefers-reduced-motion:reduce) { html {scroll-behavior:auto;} }
+
+/* Selected work */
+.award {display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:13px 16px;border:1px solid color-mix(in srgb,#db9633 36%,var(--line));background:linear-gradient(105deg,#eaa43414,transparent);border-radius:10px;color:var(--ink);line-height:1.45;}
+.award svg {flex:none;}
+.award strong {display:flex;flex-wrap:wrap;gap:1px 10px;align-items:center;font-size:15px;font-weight:600;letter-spacing:-.015em;}
+.award strong span {color:#ffc469;font-size:14px;}
+[data-theme=light] .award strong span {color:#8a5104;}
+.award small {font-size:13px;color:var(--muted);display:block;font-weight:400;}
+.award>svg:last-child {margin-left:auto;color:var(--muted);}
+a.award:hover {border-color:#db9633;text-decoration:none;}
+.award-story {margin-bottom:34px;}
+.award-story p {font-size:16px;line-height:1.7;}
+.project-group .project-entry:last-child {border-bottom:0;}
+.project-entry:has(.project-image) {align-items:center;}
+.project-image {display:block;aspect-ratio:1.55;border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+.project-image img {width:100%;height:100%;object-fit:cover;object-position:top;}
+.projects {row-gap:28px;}
+.projects article {display:flex;flex-direction:column;align-items:start;min-width:0;}
+.projects article>a {width:100%;}
+.projects small {font-size:12px;color:var(--accent);display:block;margin:0 0 6px;}
+.projects .film {position:relative;padding:0;background:#17191a;isolation:isolate;}
+.projects .film img {height:100%;width:100%;object-fit:cover;}
+.film-label {display:flex;gap:6px;align-items:center;position:absolute;bottom:10px;left:10px;padding:4px 9px;background:#090b0bdf;border:1px solid #ffffff40;color:white;border-radius:6px;font-size:12px;}
+.project-actions {display:flex;gap:16px;margin-top:auto;font-size:13px;padding-top:10px;}
+.project-actions a:last-child {color:var(--muted);}
+.more-work {display:grid;align-items:baseline;grid-template-columns:125px 1fr auto;gap:12px;border-top:1px dashed var(--line);padding:14px 0;font-size:14px;}
+.more-work strong {font-weight:550;color:var(--ink);}
+.more-work span:first-of-type {color:var(--muted);}
+.practice {display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px 0;border-bottom:1px dashed var(--line);align-items:center;font-size:13px;}
+.practice p {color:var(--muted);margin:3px 0;}
+.practice strong {font-weight:500;}
+.progress,.flight-chart div {display:grid;grid-template-columns:60px auto 62px;align-items:center;color:var(--muted);gap:10px;font-variant-numeric:tabular-nums;font-size:12px;margin-top:6px;}
+.progress span:last-child {text-align:right;}
+.progress span[aria-hidden],.flight-chart span[aria-hidden] {background:var(--empty);height:6px;border-radius:2px;}
+.progress i,.flight-chart i {display:block;background:var(--accent);height:100%;border-radius:inherit;}
+.progress:nth-of-type(2) i,.flight-chart div:first-of-type i {background:#df9d50;}
+.demo-clip video {width:100%;height:auto;display:block;background:var(--tile);border-radius:9px;max-height:72svh;}
+.demo-clip strong,.flight-chart strong {color:var(--ink);}
+.case-study figure:has(img[src$="nightshift.png"]) {max-width:520px;margin-inline:auto;}
+.flight-chart {margin:0;}
+.flight-chart figcaption {color:var(--ink);font-weight:550;margin:0 0 16px;}
+.flight-chart div {grid-template-columns:minmax(130px,42%) 1fr 32px;margin-top:12px;}
+.evidence .flight-chart {margin-bottom:28px;}
+@media(max-width:640px) {
+  .award {padding:11px 10px;gap:10px;}
+  .award strong,.award strong span {font-size:14px;}
+  .award small {font-size:12px;margin-top:3px;}
+  .award svg:first-child {width:31px;}
+  .award strong span {width:100%;}
+  .practice {grid-template-columns:1fr;}
+  .more-work {grid-template-columns:1fr auto;gap:3px;}
+  .more-work span:first-of-type {grid-row:2;grid-column:1;}
+  .flight-chart div {grid-template-columns:134px 1fr 28px;}
+  .profile-copy p {align-self:center;margin-top:33px;max-width:none;}
+  .profile-name {margin-top:8px;}
+}
+
+.skills {margin:40px 0;border-top:1px solid var(--line);padding-top:24px;}
+.skills dl {display:grid;grid-template-columns:180px 1fr;gap:14px;font-size:15px;margin-top:18px;}
+.skills dd {color:var(--muted);}
+.skills dt {font-weight:550;}
+@media(max-width:640px) {
+  .skills dl {grid-template-columns:1fr;gap:6px;}
+  .skills dd {margin-bottom:10px;}
+}

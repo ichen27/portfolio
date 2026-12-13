@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import methods from "@/public/artifacts/handshake-methods.json";
 import runtime from "@/public/artifacts/decision-runtime.json";
 import splats from "@/public/artifacts/splat-training.json";
+import { flightRows } from "@/lib/showcase";
+import pickups from "@/public/showcase/pickups.json";
 import type { Work } from "@/lib/work";
 
 function Attempts({ result }: { result: { solved: number; total: number } }) {
@@ -99,6 +101,20 @@ function TrainingCurve() {
 
 export function ResearchFigure({ item }: { item: Work }) {
   switch (item.slug) {
+    case "understudy": return <table className="chart">
+      <caption>Physical arm · recorded attempts</caption>
+      <thead><tr><th scope="col">Input</th><th scope="col">Lifted and held</th></tr></thead>
+      <tbody>{pickups.hardware.map(r=><tr key={r.mode}>
+        <th scope="row">{r.mode}</th><td><Attempts result={{solved:r.held, total:r.attempts}} /></td>
+      </tr>)}</tbody>
+    </table>;
+    case "swingscope": return <figure className="flight-chart">
+      <figcaption>Mean carry error · yards, lower is better</figcaption>
+      {flightRows.map(({label,data})=><div key={label}>
+        <span>{label}</span><span aria-hidden><i style={{width: data.carry_yd.mean_abs / 8 * 100 + "%"}} /></span>
+        <strong>{data.carry_yd.mean_abs.toFixed(2)}</strong>
+      </div>)}
+    </figure>;
     case "handshake-benchmarks": return <AgentTrials />;
     case "decision-models": return <ModelCost />;
     case "spatial-capture": return <ImageQuality />;

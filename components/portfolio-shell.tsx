@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BookOpen, Github, Linkedin, Mail, FileText } from "lucide-react";
-import { allWork, developmentWork, cloudflare } from "@/lib/work";
+import { allWork, researchWork, cloudflare } from "@/lib/work";
 import { SiteTools } from "./site-tools";
 
 const tabs = [
@@ -13,12 +13,14 @@ export type PortfolioTab = typeof tabs[number]["label"];
 
 const destinations = [
   ...tabs.map(tab => ({ title: tab.label, href: tab.href, category:"Page" })),
+  {title:"FlareNet · Cloudflare Global Intern Hackathon winner",href:"/experience/#flarenet",category:"Award"},
+  {title:"NeetCode · algorithms and SQL",href:"/#practice",category:"Practice"},
   {title:"Portfolio book",href:"/book/",category:"Page"},
   {title:"Résumé",href:"/resume.pdf",category:"PDF"},
   {title:"Email Ivan",href:"mailto:ivanzhchen@gmail.com",category:"Contact"},
   ...allWork.map(item => ({
-    title: item.title, keywords: item.area, href: "/work/" + item.slug + "/",
-    category: developmentWork.includes(item) ? "Project" : cloudflare.includes(item) ? "Cloudflare" : "Research",
+    title: item.title, keywords: [item.area, item.summary].join(" "), href: "/work/" + item.slug + "/",
+    category: researchWork.includes(item) ? "Research" : cloudflare.includes(item) ? "Cloudflare" : "Project",
   })),
 ];
 

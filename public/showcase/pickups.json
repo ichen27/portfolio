@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/ichen27/physical-ai-research/tree/b5cb924877c5e88fe3805b4d27d4edc782219161",
+  "dates": "November 25–27, 2026",
+  "condition": "Recorded pickup attempts on one OMX arm with the same ball and desk. Refusals before an attempt are excluded. One earlier attempt was not recorded.",
+  "hardware": [
+    {"mode":"Manual position", "attempts":1, "held":1},
+    {"mode":"Single camera view", "attempts":6, "held":4},
+    {"mode":"Live wrist video", "attempts":3, "held":2}
+  ],
+  "simulation": [
+    {"input":"Color", "liftPercent":87.5, "emptyDeskAttemptPercent":2.7},
+    {"input":"Mask + grayscale", "liftPercent":95.5, "emptyDeskAttemptPercent":7.3},
+    {"input":"Mask alone", "liftPercent":94, "emptyDeskAttemptPercent":12.7}
+  ],
+  "trialsPerStudent":{"ballAhead":200,"clutterWithoutBall":150}
+}

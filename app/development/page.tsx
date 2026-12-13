@@ -1,21 +1,32 @@
 import Link from "next/link";
-import { developmentWork } from "@/lib/work";
+import { projectGroups, getWork } from "@/lib/work";
 import { PortfolioShell } from "@/components/portfolio-shell";
 export const metadata = { title: "Projects — Ivan Chen" };
 export default function DevelopmentPage() {
   return <PortfolioShell active="Projects">
-    <header className="page-intro"><h1>Projects</h1><p>I build software for everyday problems, from finding a sublet in Syracuse to taking phone orders at my parents’ restaurant.</p></header>
-    <section id="development" aria-label="Development projects" className="project-list">
-      {developmentWork.map(item => <article className="project-entry" key={item.slug}>
-        {item.image && <figure className="project-image">
-          <Link href={`/work/${item.slug}/`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img loading="lazy" src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} />
-          </Link><figcaption>{item.image.caption}</figcaption>
-        </figure>}
-        <div className="project-copy"><p className="work-meta">{item.area} · {item.status}</p><h2><Link href={`/work/${item.slug}/`}>{item.title}</Link></h2>
-        <p>{item.summary}</p><Link className="read-link" href={`/work/${item.slug}/`}>Read about the project →<span className="sr-only"> {item.title}</span></Link></div>
-      </article>)}
-    </section>
+    <header className="page-intro"><h1>Projects</h1>
+      <nav className="research-links" aria-label="Project categories">
+        {projectGroups.map((group,i)=><a href={"#group-"+i} key={group.title}>{group.title}</a>)}
+      </nav>
+    </header>
+    <div id="development">
+      {projectGroups.map((group,i)=><section className="project-group" key={group.title} id={"group-"+i}>
+        <div className="section-heading"><h2>{group.title}</h2></div>
+        {group.slugs.map(getWork).map(item=>{
+          const href = "/work/"+item.slug+"/";
+          const preview = item.slug === "understudy" ? "/showcase/teacher.jpg" : item.slug === "swingscope" ? "/showcase/golf.jpg" : item.image?.src;
+          return <article className="project-entry" key={item.slug}>
+            {preview && <Link href={href} className="project-image" aria-label={item.title}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img loading="lazy" src={preview} alt="" />
+            </Link>}
+            <div className="project-copy"><p className="work-meta">{item.area} · {item.status}</p>
+              <h3><Link href={href}>{item.title}</Link></h3>
+              <p>{item.summary}</p><Link className="read-link" href={href}>{item.videos ? "Watch and read" : "Explore project"} →<span className="sr-only"> {item.title}</span></Link>
+            </div>
+          </article>;
+        })}
+      </section>)}
+    </div>
   </PortfolioShell>;
 }
