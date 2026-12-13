@@ -76,7 +76,7 @@ The current profile supersedes the October homepage order and the earlier harnes
 
 ### Media in public/showcase
 
-All media below are Ivan’s project artifacts from the public revisions linked above. Browser videos are silent H.264 MP4s with a JPEG poster from one second in. Each is user-controlled and has a text description.
+The original five videos and screenshots below come from Ivan’s public project revisions linked above. These videos are silent H.264 MP4s with a JPEG poster from one second in. Each is user-controlled and has a text description.
 
 | File | Original in source project |
 | --- | --- |
@@ -89,3 +89,23 @@ All media below are Ivan’s project artifacts from the public revisions linked 
 | checkers.mp4 | Little Robot Checkers Player · docs/media/checkers-prototype.mp4 |
 
 MIT notices for Slice Wiki, Interview Scheduling, Nightshift and Understudy appear in [media notices](../public/showcase/NOTICE.txt). Other materials retain their original rights. The SwingScope clip uses synthetic camera footage only.
+
+## Project articles and demos — December 13, 2026
+
+The 20 articles pair the recorded work with an opening example and a discussion of decisions, limits and next tests. The five interactive research views use the existing public data in `public/artifacts/`. The Handshake category filter uses 85 official trials. The table later in the article uses separate local experiments. The runtime, geometry, splat and detector controls select recorded groups, comparisons, checkpoints and epochs.
+
+### Additional public artifacts
+
+| Portfolio asset | Source and scope |
+| --- | --- |
+| `search-desktop.png`, `page-desktop.png`, `history-desktop.png` | [Slice Wiki sample workspace](https://github.com/ichen27/slice-wiki/tree/ac744a1d53d6e103d8cc1a09553a30cdd2abf5f4/docs/images). The five-screen tour also uses the graph and interview review screenshots above. |
+| `clearflow.mp4`, `clearflow.jpg` | [ClearFlow recording bar](https://github.com/ichen27/clearflow/blob/86655e9da9ac66e22af532dcb694f63b9119fb25/docs/media/demo.gif), GIF converted to MP4. The real SwiftUI component displays a sample waveform and text. The [media notices](../public/showcase/NOTICE.txt) include its MIT notice. |
+| `knowledge.mp4`, `knowledge.jpg` | [Knowledge workspace walkthrough](https://github.com/ichen27/enterprise-knowledge-base-system/blob/7dd9dfc9ad1d922e664c70cfe03683219b497d66/docs/media/walkthrough.mp4) with fictional notes. Retrieval measurements come from the [benchmark record](https://github.com/ichen27/enterprise-knowledge-base-system/blob/7dd9dfc9ad1d922e664c70cfe03683219b497d66/docs/benchmarks.md). |
+| `flight.html` | [SwingScope offline simulator](https://github.com/ichen27/golf-launch-monitor-ios/blob/6591cdbd16ddc7c718292c3206d96d4f85ac55b5/examples/flight.html). The calculator uses illustrative coefficients. The study reports separate held-out flight results. |
+| `bracket.png` | [Rendered bracket and dimensions](https://github.com/ichen27/fusion-recreation/tree/06f1d9ccbba5fe3143fe06bc85b68d5332de3e96/examples/ai-cad/bracket). The interactive plan computes the hole centers and ideal volume analytically. The Rust and WebGL alpha runs separately from the drawing and the older geometry comparison. |
+
+The two new posters are frames from about three seconds into their respective clips. The clips, captures and standalone example retain their original rights.
+
+### Illustrative interactions
+
+Nightshift uses a fictional patch and a subset of the published rules. The inbox, launcher, [sublet search](https://github.com/ichen27/cusesublets/tree/9ceb41ee49d5049d38b84406c55adc63d01a88be), room and Cloudflare business examples run locally with fabricated inputs. They never query internal products. FlareNet illustrates a design question with hand-written reports and annotations. The original hackathon footage and deployment metrics are unavailable. The team award is distinct from the illustrative exercise.

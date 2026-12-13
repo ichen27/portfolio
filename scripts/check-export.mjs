@@ -4,7 +4,7 @@ import path from "node:path";
 const root = path.resolve("out");
 function files(dir) { return fs.readdirSync(dir, {withFileTypes:true}).flatMap(e => e.isDirectory() ? files(path.join(dir,e.name)) : [path.join(dir,e.name)]); }
 const htmlFiles = files(root).filter(p => p.endsWith(".html"));
-assert.equal(htmlFiles.filter(p => path.relative(root, p).startsWith(`work${path.sep}`)).length, 19, "All nineteen case studies must export");
+assert.equal(htmlFiles.filter(p => path.relative(root, p).startsWith(`work${path.sep}`)).length, 20, "All twenty case studies must export");
 let localLinks = 0;
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file,"utf8");
@@ -26,7 +26,7 @@ assert(home.includes("Ivan Chen") && home.includes('id="research"'));
 assert(!home.includes("Available for Summer 2026"), "Stale availability must be removed");
 assert.equal(fs.readFileSync("public/artifacts/chess-training.csv","utf8").trim().split("\n").length,62);
 assert(fs.statSync("public/resume.pdf").size > 10000);
-console.log(`Export verified: ${htmlFiles.length} pages, ${localLinks} local links/assets, 19 case studies, training data and resume.`);
+console.log(`Export verified: ${htmlFiles.length} pages, ${localLinks} local links/assets, 20 case studies, training data and resume.`);
 
 const researchSlugs = ["handshake-benchmarks", "decision-models", "cad-kernel", "spatial-capture", "vision-training", "understudy", "swingscope"];
 for (const slug of researchSlugs) {
@@ -116,7 +116,7 @@ const studies = pageMarkup("research").split("<main")[1];
 const visibleHome = overview.split("<main")[1];
 const award = visibleHome.indexOf("Cloudflare Global Intern Hackathon");
 assert(award >= 0 && award < visibleHome.indexOf('id="experience"'), "Lead with the Cloudflare award");
-assert(visibleHome.includes("Winner · 2026") && visibleHome.includes('href="/experience/#flarenet"'));
+assert(visibleHome.includes("Winner · 2026") && visibleHome.includes('href="/work/flarenet/"'));
 assert(pageMarkup("experience").includes("240 interns across five cities"));
 assert(visibleHome.includes("125 problems solved") && visibleHome.includes("NeetCode 250 · 58 solved"));
 assert(visibleHome.includes(benchmark.tasks+" archived tasks · "+benchmark.attempts+" attempts · "+benchmark.solved+" solves"));
@@ -125,7 +125,7 @@ for (const slug of ["slice-os","agent-harnesses","understudy","swingscope","rest
   assert(development.split("<main")[1].includes(`href="/work/${slug}/"`));
 }
 for (const [slug, clips] of Object.entries({
-  "understudy":["arm","teacher"],"swingscope":["golf"],"restaurant-ordering":["mei"],"vision-training":["checkers"]
+  "understudy":["arm","teacher"],"swingscope":["golf"],"restaurant-ordering":["mei"],"vision-training":["checkers"],"clearflow":["clearflow"],"knowledge-base":["knowledge"]
 })) {
   const article = pageMarkup("work/"+slug);
   for (const name of clips) {
@@ -144,7 +144,7 @@ for (const model of Object.values(flight.pooled)) {
   const side = model.carry_side_yd.mean_abs.toFixed(2);
   assert(studies.includes(carry) && pageMarkup("work/swingscope").includes(`<td>${carry}</td><td>${side}</td>`));
 }
-console.log("Verified award placement, project links, five captioned videos, practice and model results.");
+console.log("Verified award placement, project links, seven captioned videos, practice and model results.");
 const dialog = overview.match(/<dialog .*?<\/dialog>/s)?.[0];
 assert(dialog && overview.includes('aria-keyshortcuts="Meta+k Control+k"'));
 assert(overview.includes('aria-label="Toggle light and dark mode"'));
@@ -152,6 +152,29 @@ assert.equal(overview.match(/<details>/g)?.length, 3);
 for (const slug of fs.readdirSync(path.join(root, "work"))) {
   assert(dialog.includes(`href="/work/${slug}/"`), `Missing search entry for ${slug}`);
 }
+const projectIndex = pageMarkup("development").split("<main")[1];
+let experiments = 0;
+for (const slug of fs.readdirSync(path.join(root,"work"))) {
+  const article = pageMarkup("work/"+slug).split('<article class="case-study">')[1];
+  const demo = article.match(/<section id="demo".*?<\/section>/s)?.[0];
+  assert(demo && /<video |class="lab"/.test(demo), `Missing demo: ${slug}`);
+  if (demo.includes('class="lab"')) {
+    assert(/<select|<input|<button/.test(demo), `No controls: ${slug}`);
+    experiments++;
+  }
+  for (const id of ["demo","article","opening","analysis"]) {
+    assert(article.includes(`href="#${id}"`) && article.includes(`id="${id}"`), `Missing section ${slug}/${id}`);
+  }
+  for (const [,id] of article.matchAll(/href="#([^"]+)"/g)) assert(article.includes(`id="${id}"`), `Broken anchor: ${slug}#${id}`);
+  assert(article.includes('class="read-next"'));
+  const index = slug.startsWith("cloudflare-") || slug === "flarenet"
+    ? pageMarkup("experience").split("<main")[1] : projectIndex + studies;
+  assert(index.includes(`href="/work/${slug}/#demo"`), `Missing demo shortcut: ${slug}`);
+}
+assert.equal(experiments, 15);
+assert(pageMarkup("work/swingscope").includes('href="/showcase/flight.html"'));
+assert(fs.readFileSync(path.join(root,"showcase/flight.html"),"utf8").includes("Spin axis"));
+console.log("Checked 20 articles, demo links, navigation, 15 interactive exhibits and flight simulator.");
 const calendar = JSON.parse(fs.readFileSync("lib/activity.json", "utf8"));
 assert.equal(new Date(calendar.start).getUTCDay(), 0);
 assert.equal(calendar.days.length, 1 + (Date.parse(calendar.end) - Date.parse(calendar.start)) / 86400000);
