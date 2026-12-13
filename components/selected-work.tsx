@@ -1,0 +1,37 @@
+import Link from "next/link";
+import { getWork } from "@/lib/work";
+import { Play } from "lucide-react";
+
+const selected = [
+  { slug:"slice-os", label:"AI products · MCP", copy:"I led our consulting firm’s internal platform and built 23 agent tools across a wiki and an interview scheduler." },
+  { slug:"agent-harnesses", label:"Agent harness · Node.js", copy:"My maintenance agent has to prove a fix. Its regression test must fail on the old code and pass on the patch." },
+  { slug:"understudy", label:"Robotics · Reinforcement learning", copy:"I trained a policy with 4,096 simulated arms. On the real arm, a vision model picked up the ball in two of three live-camera attempts." },
+  { slug:"swingscope", label:"Computer vision · iOS", copy:"I trained a ball detector on 4,342 synthetic clips, exported it to Core ML and built an iPhone golf simulator." },
+];
+
+export function SelectedWork() {
+  return <div className="projects">
+    {selected.map(({slug, label, copy}) => {
+      const item = getWork(slug);
+      const source = item.links![0];
+      const clip = slug === "understudy" ? "teacher" : item.videos?.[0];
+      const preview = clip ? {src: "/showcase/"+clip+".jpg", alt: slug === "understudy" ? "MuJoCo simulation of a robot picking up a ball" : "Golf ball tracking on a synthetic shot"} : item.image!;
+      return <article key={slug}>
+        <Link href={`/work/${slug}/`}>
+          <span className={clip ? "project-preview film" : "project-preview"}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={preview.src} alt={preview.alt} loading="lazy"/>
+            {clip && <span className="film-label"><Play size={12} fill="currentColor"/> {slug === "understudy" ? "Simulation + real arm" : "Synthetic replay"}</span>}
+          </span>
+          <h3>{item.title} ↗</h3>
+        </Link>
+        <small>{label}</small>
+        <p>{copy}</p>
+        <div className="project-actions">
+          <Link href={`/work/${slug}/`}>{clip ? "Watch & read" : "Case study"} →</Link>
+          <a href={source.href}>{slug === "slice-os" ? "Wiki code" : "Source"} ↗<span className="sr-only"> for {item.title}</span></a>
+        </div>
+      </article>;
+    })}
+  </div>;
+}

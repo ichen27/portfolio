@@ -4,11 +4,11 @@ import path from "node:path";
 const root = path.resolve("out");
 function files(dir) { return fs.readdirSync(dir, {withFileTypes:true}).flatMap(e => e.isDirectory() ? files(path.join(dir,e.name)) : [path.join(dir,e.name)]); }
 const htmlFiles = files(root).filter(p => p.endsWith(".html"));
-assert.equal(htmlFiles.filter(p => path.relative(root, p).startsWith(`work${path.sep}`)).length, 16, "All sixteen case studies must export");
+assert.equal(htmlFiles.filter(p => path.relative(root, p).startsWith(`work${path.sep}`)).length, 19, "All nineteen case studies must export");
 let localLinks = 0;
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file,"utf8");
-  for (const [,raw] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+  for (const [,raw] of html.matchAll(/(?:href|src|poster)="([^"]+)"/g)) {
     if (!raw.startsWith("/") || raw.startsWith("//")) continue;
     const url = new URL(raw.replaceAll("&amp;","&"), "https://ivanzhchen.com");
     const target = path.join(root, decodeURIComponent(url.pathname));
@@ -26,9 +26,9 @@ assert(home.includes("Ivan Chen") && home.includes('id="research"'));
 assert(!home.includes("Available for Summer 2026"), "Stale availability must be removed");
 assert.equal(fs.readFileSync("public/artifacts/chess-training.csv","utf8").trim().split("\n").length,62);
 assert(fs.statSync("public/resume.pdf").size > 10000);
-console.log(`Export verified: ${htmlFiles.length} pages, ${localLinks} local links/assets, 16 case studies, training data and resume.`);
+console.log(`Export verified: ${htmlFiles.length} pages, ${localLinks} local links/assets, 19 case studies, training data and resume.`);
 
-const researchSlugs = ["handshake-benchmarks", "decision-models", "cad-kernel", "spatial-capture", "vision-training"];
+const researchSlugs = ["handshake-benchmarks", "decision-models", "cad-kernel", "spatial-capture", "vision-training", "understudy", "swingscope"];
 for (const slug of researchSlugs) {
   const html = fs.readFileSync(path.join(root, "work", slug, "index.html"), "utf8");
   assert(html.includes("<figure") && html.includes("<table") && html.includes("Download the recorded data"), `Research evidence missing: ${slug}`);
@@ -52,7 +52,7 @@ const splat = JSON.parse(fs.readFileSync("public/artifacts/splat-training.json",
 assert.equal(splat.cleanup.input_splats - splat.cleanup.removed, splat.splats);
 assert.equal(splat.metrics.at(-1).steps, splat.training_steps);
 assert.equal(splat.heldout_views, 12);
-console.log("Research evidence verified: five illustrated studies, recorded results, correct action scoring, no Agent Queue association.");
+console.log("Research evidence verified: seven illustrated studies, recorded results, correct action scoring, no Agent Queue association.");
 
 const benchmark = JSON.parse(fs.readFileSync("public/artifacts/handshake-benchmarks.json", "utf8"));
 assert.equal(benchmark.rows.length, benchmark.tasks);
@@ -112,7 +112,39 @@ console.log("Compared 60 runtime runs, 11 official problem categories, and verif
 
 const pageMarkup = route => fs.readFileSync(path.join(root,route,"index.html"),"utf8").split("</main>")[0].replaceAll("<!-- -->","");
 const overview = pageMarkup("");
-const studies = pageMarkup("research");
+const studies = pageMarkup("research").split("<main")[1];
+const visibleHome = overview.split("<main")[1];
+const award = visibleHome.indexOf("Cloudflare Global Intern Hackathon");
+assert(award >= 0 && award < visibleHome.indexOf('id="experience"'), "Lead with the Cloudflare award");
+assert(visibleHome.includes("Winner · 2026") && visibleHome.includes('href="/experience/#flarenet"'));
+assert(pageMarkup("experience").includes("240 interns across five cities"));
+assert(visibleHome.includes("125 problems solved") && visibleHome.includes("NeetCode 250 · 58 solved"));
+assert(visibleHome.includes(benchmark.tasks+" archived tasks · "+benchmark.attempts+" attempts · "+benchmark.solved+" solves"));
+for (const slug of ["slice-os","agent-harnesses","understudy","swingscope","restaurant-ordering","clearflow"]) {
+  assert(visibleHome.includes(`href="/work/${slug}/"`), `Missing selected project: ${slug}`);
+  assert(development.split("<main")[1].includes(`href="/work/${slug}/"`));
+}
+for (const [slug, clips] of Object.entries({
+  "understudy":["arm","teacher"],"swingscope":["golf"],"restaurant-ordering":["mei"],"vision-training":["checkers"]
+})) {
+  const article = pageMarkup("work/"+slug);
+  for (const name of clips) {
+    const video = article.match(/<video[^>]*>/g)?.find(tag=>tag.includes(`src="/showcase/${name}.mp4"`));
+    assert(video && video.includes("controls") && video.includes('preload="none"') && !video.includes("autoplay"));
+    assert(video.includes(`poster="/showcase/${name}.jpg"`) && article.includes(`id="${name}-caption"`));
+    assert.equal(fs.readFileSync(path.join(root, "showcase", name+".mp4")).toString("ascii",4,8),"ftyp");
+  }
+}
+const pickup = JSON.parse(fs.readFileSync("public/showcase/pickups.json","utf8"));
+assert.deepEqual(pickup.hardware.map(r=>[r.attempts,r.held]), [[1,1],[6,4],[3,2]]);
+const flight = JSON.parse(fs.readFileSync("public/showcase/flight.json","utf8"));
+assert.deepEqual([flight.shots, flight.date_groups], [274,6]);
+for (const model of Object.values(flight.pooled)) {
+  const carry = model.carry_yd.mean_abs.toFixed(2);
+  const side = model.carry_side_yd.mean_abs.toFixed(2);
+  assert(studies.includes(carry) && pageMarkup("work/swingscope").includes(`<td>${carry}</td><td>${side}</td>`));
+}
+console.log("Verified award placement, project links, five captioned videos, practice and model results.");
 const dialog = overview.match(/<dialog .*?<\/dialog>/s)?.[0];
 assert(dialog && overview.includes('aria-keyshortcuts="Meta+k Control+k"'));
 assert(overview.includes('aria-label="Toggle light and dark mode"'));
@@ -143,7 +175,8 @@ for (const slug of ["cloudflare-metrics", "cloudflare-forecasting"]) {
 }
 const methods = JSON.parse(fs.readFileSync("public/artifacts/handshake-methods.json","utf8"));
 for (const page of [overview, studies]) {
-  const counts = [...page.matchAll(/class="attempts">.*?<span>(\d+\/\d+)<\/span>/g)].map(m => m[1]);
+  const trialTable = page.match(/<table class="chart trials".*?<\/table>/s)[0];
+  const counts = [...trialTable.matchAll(/class="attempts">.*?<span>(\d+\/\d+)<\/span>/g)].map(m => m[1]);
   assert.deepEqual(counts, methods.rows.flatMap(row => [row.before, row.after].map(v => `${v.solved}/${v.total}`)));
 }
 for (const total of runtime.totals) assert(studies.includes(total.estimatedUsd.toFixed(4)));
@@ -162,5 +195,5 @@ for (const n of [3, 5, 7, 9, 11]) assert(book.includes(`href="#page-${n}"`), `Mi
 for (const { label, before, after } of methods.rows) {
   assert(book.includes(`<th scope="row">${label}</th><td>${before.solved}/${before.total}</td><td>${after.solved}/${after.total}</td>`));
 }
-assert(book.includes('href="/work/restaurant-ordering/"') && book.includes('href="/work/cad-kernel/"'));
+assert(book.includes('href="/work/restaurant-ordering/"') && book.includes('href="/work/understudy/"') && book.includes("FlareNet"));
 console.log("Verified 12 book pages, five chapter jumps, study data and links back to the portfolio.");

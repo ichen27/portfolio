@@ -10,8 +10,8 @@ export const metadata = { title: "Selected work, 2026 — Ivan Chen" };
 const chapters = [
   ["Agent research", "What makes a coding task difficult?"],
   ["Restaurant software", "Taking orders at my parents’ restaurant"],
-  ["Computational geometry", "Testing a CAD kernel"],
-  ["Experience", "Cloudflare, Handshake AI and more"],
+  ["Robotics", "From simulation to a physical arm"],
+  ["Experience", "Winning at Cloudflare"],
   ["About me", "Golf and getting in touch"],
 ];
 
@@ -93,7 +93,7 @@ export default function BookPage() {
     ],
     [
       <div key="far-east" className="print restaurant">
-        <div className="running">02 / Software <span>Far East</span></div>
+        <div className="running">02 / Software <span>Mei.ai</span></div>
         <h2>When the phone rings at my parents’ restaurant</h2>
         <Print src="/book/order.svg" alt="Illustration of a phone and a pickup ticket" />
       </div>,
@@ -109,45 +109,38 @@ export default function BookPage() {
       </div>,
     ],
     [
-      <div key="solid" className="print blueprint">
-        <div className="running">03 / Geometry <span>CAD</span></div>
-        <h2>Is this a solid?</h2>
-        <svg viewBox="0 0 400 295" role="img" aria-label="Isometric drawing of a block with a cylindrical hole">
-          <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
-            <path d="M32 105 200 20 368 105 200 190Z M32 105V186L200 271 368 186V105M200 190V271" />
-            <ellipse cx="200" cy="105" rx="80" ry="40"/>
-            <path strokeDasharray="5 5" d="M32 186L200 101 368 186M200 20V101M120 105V186M280 105V186M200 0V295M0 105H400" opacity=".6"/>
-            <ellipse cx="200" cy="186" rx="80" ry="40" strokeDasharray="5 5" opacity=".6"/>
-            {Array.from({length: 30}, (_, i) => <path key={i} d={`M${40+i*5.3} ${110+i*2.68}v79`} opacity=".45" />)}
-          </g>
-        </svg>
-        <p>A model can look solid even when a missing face leaves the boundary open. I wanted my geometry code to catch the difference.</p>
+      <div key="teacher" className="print blueprint">
+        <div className="running">03 / Robotics <span>Understudy</span></div>
+        <h2>4,096 arms</h2>
+        <p>I trained thousands of simulated arms in parallel to learn one move. Pick up a foam golf ball and hold it.</p>
+        <Print src="/showcase/teacher.jpg" alt="A simulated robot arm grasping the orange ball in MuJoCo" />
+        <p>The teacher knew where the ball was. I wanted its student to find it with a camera.</p>
       </div>,
-      <div key="kernel" className="print">
-        <div className="running">Geometry kernel <span>Validation</span></div>
-        <h2>A second opinion</h2>
-        <p>I checked my representation against Open CASCADE, an independent geometry engine. All 54 comparisons passed.</p>
-        <figure><a href="/artifacts/shared-topology.png"><Print src="/artifacts/shared-topology.png" alt="Open a full-size comparison of planar, curved and invalid boundaries" /></a>
-          <figcaption>The rightmost model has a missing face. The validator rejected it.</figcaption>
+      <div key="student" className="print">
+        <div className="running">Wrist camera <span>Real arm</span></div>
+        <h2>A student takes over</h2>
+        <p>I trained a smaller network to imitate the teacher from images and joint readings.</p>
+        <figure><a href="/showcase/arm.jpg"><Print src="/showcase/arm.jpg" alt="The ball in the real wrist camera and the student model’s mask" /></a>
+          <figcaption>The wrist camera and the mask the student sees.</figcaption>
         </figure>
-        <p>The largest volume difference was 2.73 × 10⁻¹² mm³. These tests cover specific shapes and operations.</p>
-        <div className="book-links"><Link href="/work/cad-kernel/">See the methods and data ↗</Link></div>
+        <p>It lifted and held the ball in two of three live-video attempts. On the third, the ball was mostly out of view and the arm stopped.</p>
+        <div className="book-links"><Link href="/work/understudy/">Watch the pickup ↗</Link></div>
       </div>,
     ],
     [
       <div key="forecast" className="print ochre">
         <div className="running">04 / Experience <span>Summer 2026</span></div>
-        <h2>Forecasting at Cloudflare</h2>
-        <p>When a sales team knows something the historical data misses, how should that change a forecast?</p>
-        <div className="formula"><span>Historical baseline</span><span>Reviewer judgment</span><span>Weekly snapshot</span></div>
-        <p>I worked on a tool that kept the calculated estimate visible alongside a reviewer’s edits, so the team could trace how a forecast changed.</p>
-        <div className="book-links"><Link href="/work/cloudflare-forecasting/">Read the handoff story ↗</Link></div>
+        <h2>Winning at Cloudflare</h2>
+        <p>My team won Cloudflare’s Global Intern Hackathon with FlareNet, an emergency dispatch agent.</p>
+        <div className="formula"><span>240+ interns</span><span>Five cities</span><span>Winning team</span></div>
+        <p>As a product manager intern, I also built a shared data layer for agents and worked on sales forecasting.</p>
+        <div className="book-links"><Link href="/work/cloudflare-forecasting/">Explore forecasting ↗</Link></div>
       </div>,
       <div key="roles" className="print">
         <div className="running">Selected roles <span>2025–26</span></div>
         <h2>Experience</h2>
         <ol className="employment">{experience.map(([company,role,date]) => <li key={company}><strong>{company}</strong><span>{role}</span><small>{date}</small></li>)}</ol>
-        <div className="book-links"><Link href="/experience/">Full experience ↗</Link><a href="/resume.pdf">Résumé ↗</a></div>
+        <div className="book-links"><Link href="/experience/">Full experience ↗</Link><Link href="/work/slice-os/">Slice OS ↗</Link><a href="/resume.pdf">Résumé ↗</a></div>
       </div>,
     ],
     [
@@ -156,6 +149,7 @@ export default function BookPage() {
         <h2>Off the clock</h2>
         <Print src="/book/golf.svg" alt="A pen drawing of a putting green" />
         <p>I picked up golf in 2024. Two years later, I reached a 15 handicap.</p>
+        <div className="book-links"><Link href="/work/swingscope/">See my golf simulator ↗</Link></div>
       </div>,
       <div key="contact" className="print colophon">
         <div className="running">Ivan Chen <span>2026</span></div>

@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PortfolioShell } from "@/components/portfolio-shell";
-import { allWork, cloudflare, developmentWork } from "@/lib/work";
+import { DemoClip } from "@/components/clip";
+import { ResearchFigure } from "@/components/research-figure";
+import { allWork, cloudflare, researchWork } from "@/lib/work";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return allWork.map(({ slug }) => ({ slug })); }
@@ -16,7 +18,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   const item = allWork.find(entry => entry.slug === slug);
   if (!item) notFound();
   const section = cloudflare.includes(item) ? "Experience"
-    : developmentWork.includes(item) ? "Projects" : "Research";
+    : researchWork.includes(item) ? "Research" : "Projects";
   const sectionHref = section === "Projects" ? "/development/" : `/${section.toLowerCase()}/`;
   return (
     <PortfolioShell active={section}><article className="case-study">
@@ -28,13 +30,16 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
         {item.context && <p className="study-context">{item.context}</p>}
         {item.finding && <p className="study-finding"><span>Finding</span>{item.finding}</p>}
       </header>
-      {item.image && <figure>
+
+      {item.image && item.slug !== "restaurant-ordering" && <figure>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <a href={item.image.src} aria-label={`Open full-size figure. ${item.image.alt}`}><img loading="lazy" src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} /></a>
         <figcaption>{item.image.caption}</figcaption>
       </figure>}
+      {item.videos?.map(name => <DemoClip key={name} name={name} />)}
       {item.evidence && <section className="evidence" aria-labelledby="results-heading">
         <h2 id="results-heading">{item.evidence.label}</h2>
+        {item.slug === "swingscope" && <ResearchFigure item={item} />}
         <div className="table-scroll" tabIndex={0} role="region" aria-labelledby="results-heading">
           <table><caption>{item.evidence.summary}</caption>
             <thead><tr>{item.evidence.headers.map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
@@ -43,6 +48,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
         </div>
         <a className="data-link" download href={item.evidence.download}>Download the recorded data ↓</a>
       </section>}
+
       {item.additionalFigures?.map(figure => <figure key={figure.src}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <a href={figure.src} aria-label={`Open full-size figure. ${figure.alt}`}><img loading="lazy" src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} /></a>

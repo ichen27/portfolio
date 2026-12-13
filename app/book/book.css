@@ -115,7 +115,6 @@
 .leaf .restaurant {--stock:#103e35;--ink:#fff0d4}
 .restaurant img {margin:auto 0}
 .leaf .blueprint {--stock:#204f73;--ink:#ecf3f9}
-.blueprint svg {width:85%;align-self:center;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:5cqw 5cqw}
 .leaf .ochre {--stock:#f2b765}
 .formula {display:grid;width:100%;border-top:1px solid;font:400 4.8cqw Georgia,serif;letter-spacing:-.04em}
 .formula span {padding:2cqw 0;border-bottom:1px solid}

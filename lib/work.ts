@@ -1,3 +1,5 @@
+import { showcase } from "./showcase";
+import type { Clip } from "./clips";
 export type Work = {
   slug: string; title: string; area: string; status: string; summary: string;
   question: string; context?: string; sections: { title: string; text: string }[];
@@ -5,11 +7,13 @@ export type Work = {
   image?: { src: string; width: number; height: number; alt: string; caption: string };
   additionalFigures?: NonNullable<Work["image"]>[];
   flow?: string[];
+  videos?: Clip[];
   finding?: string;
   evidence?: { label: string; summary: string; headers: string[]; rows: string[][]; download: string };
 };
 
 export const work: Work[] = [
+  ...showcase,
   {
     "slug": "handshake-benchmarks",
     "title": "What makes a coding problem hard for a model?",
@@ -109,39 +113,7 @@ export const work: Work[] = [
         "href": "/artifacts/handshake-benchmarks.csv"
       }
     ],
-    "context": "I design adversarial coding tasks at Handshake AI to expose model failure modes. The goal is to find problems that are difficult for the right reason: a solver must reconcile evidence and apply the stated rules, rather than succeed by reproducing a familiar pattern. Comparing failed and successful difficulty methods is the useful result."
-  },
-  {
-    "slug": "agent-harnesses",
-    "title": "Agent harness research",
-    "area": "Agent systems",
-    "status": "Research direction",
-    "summary": "Studying how state, tool feedback, and recovery rules shape an agent’s behavior.",
-    "question": "Which parts of the surrounding system make an agent more reliable?",
-    "sections": [
-      {
-        "title": "Research focus",
-        "text": "I’m interested in how an agent’s environment affects its behavior: what state is available, how tool results are checked, how stale evidence is detected, and how execution recovers after a failure. The question is whether these choices improve task outcomes under a controlled evaluation."
-      },
-      {
-        "title": "An existing evaluation method",
-        "text": "The decision-model study linked below uses a frozen 40-event sequence, the same authoritative state and deterministic checks in both arms, and separate records for provisional choices, advice, and executed actions. It provides an example of the evaluation machinery behind this work."
-      },
-      {
-        "title": "Open question",
-        "text": "That experiment changes access to decision-model advice; it does not isolate the contribution of the harness itself. Measuring harness improvements requires comparisons that vary state handling, tool feedback, or recovery while holding the task and model fixed."
-      }
-    ],
-    "links": [
-      {
-        "label": "Handshake AI: benchmark methods and archived trial results",
-        "href": "/work/handshake-benchmarks/"
-      },
-      {
-        "label": "Decision-model study: method, event trace and results",
-        "href": "/work/decision-models/"
-      }
-    ]
+    "context": "I designed adversarial coding tasks at Handshake AI to expose model failure modes. The goal is to find problems that are difficult for the right reason: a solver must reconcile evidence and apply the stated rules, rather than succeed by reproducing a familiar pattern. Comparing failed and successful difficulty methods is the useful result."
   },
   {
     "slug": "messaging",
@@ -581,6 +553,7 @@ export const work: Work[] = [
       "download": "/artifacts/chess-training.csv"
     },
     "slug": "vision-training",
+    "videos": ["checkers"],
     "title": "Chess-piece detection model training",
     "area": "Computer vision",
     "status": "Training experiment",
@@ -612,6 +585,10 @@ export const work: Work[] = [
       "caption": "Historical validation curves, generated from the original run log. Roboflow-100 chess-pieces v2, CC BY 4.0."
     },
     "links": [
+      {
+        "label": "Checkers hardware and OpenCV planner",
+        "href": "https://github.com/ichen27/lerobot-chess-player"
+      },
       {
         "label": "Training code",
         "href": "https://github.com/ichen27/lerobot-chess-player/blob/d91e36aeca09cfd27115dd931f4907238ab732fe/scripts/train_yolo.py"
@@ -696,8 +673,9 @@ export const work: Work[] = [
   },
   {
     "slug": "restaurant-ordering",
-    "title": "Far East / Restaurant Call Agent",
-    "area": "Voice agents · Restaurant operations",
+    "title": "Mei.ai · Restaurant Call Agent",
+    "videos": ["mei"],
+    "area": "Voice agents · Twilio · PostgreSQL",
     "status": "Working demo · integration in progress",
     "summary": "Phone ordering, menu validation and a kitchen queue, built around the interruptions I saw in my parents’ restaurant.",
     "question": "How does a spoken order become something the kitchen can reliably act on?",
@@ -708,11 +686,11 @@ export const work: Work[] = [
       },
       {
         "title": "The implementation",
-        "text": "The project connects voice-agent integration, menu validation and a real-time staff order board. The newer Far East work adds a customer ordering site and a tablet-oriented kitchen board."
+        "text": "I connected a real-time voice agent to a menu and a kitchen queue. The server checks orders against the menu before passing them to staff. The phone integration uses Twilio, and the staff dashboard shows the order as it moves from acceptance to pickup."
       },
       {
         "title": "What the demo shows",
-        "text": "The public demo uses scripted calls and synthetic customers to exercise the order workflow without live phone credentials. Live provider setup and restaurant acceptance are separate gates; a successful sample call is not a verified real customer order."
+        "text": "The public demo uses scripted calls and fictional customers. You can follow an order through the kitchen workflow without a phone connection. The live phone integration still needs end-to-end validation."
       }
     ],
     "image": {
@@ -856,5 +834,15 @@ export const cloudflare: Work[] = [
   }
 ];
 export const allWork = [...work, ...cloudflare];
-export const researchWork = ["handshake-benchmarks","decision-models","cad-kernel","spatial-capture","vision-training"].map(slug => work.find(item => item.slug === slug)!);
-export const developmentWork = ["clearflow","cusesublets","restaurant-ordering","messaging","launcher","cad-application","walkthroughs","knowledge-base"].map(slug => work.find(item => item.slug === slug)!);
+export function getWork(slug: string): Work {
+  const item = allWork.find(w => w.slug === slug);
+  if (!item) throw new Error("Unknown portfolio entry: " + slug);
+  return item;
+}
+export const researchWork = ["handshake-benchmarks","understudy","swingscope","decision-models","vision-training","cad-kernel","spatial-capture"].map(getWork);
+export const projectGroups = [
+  { title: "Agent systems & products", slugs: ["slice-os", "agent-harnesses", "restaurant-ordering", "knowledge-base"] },
+  { title: "Machine learning & robotics", slugs: ["understudy", "swingscope", "vision-training"] },
+  { title: "Applications & developer tools", slugs: ["clearflow","cusesublets","cad-application","launcher","messaging","walkthroughs"] },
+];
+export const developmentWork = projectGroups.flatMap(group => group.slugs.map(getWork));
