@@ -17,7 +17,7 @@ export const work: Work[] = [
     "status": "Archived evaluation results",
     "summary": "Comparing ways to challenge coding agents: finite rules, competing evidence, scope boundaries, and archive-specific inference.",
     "question": "Which problem structures fool a model into producing a plausible but wrong solution?",
-    "finding": "Finite rule and convention tasks stayed at 2/2 solved in the selected local probes. Scope-conflict and archive-inference revisions reduced observed solves to 0/5 and 3/10.",
+    "finding": "Agents solved a version control task in both local trials. When I revised it to make them decide which evidence applied, none of five attempts succeeded.",
     "image": {
       "src": "/artifacts/handshake-methods.svg",
       "width": 1000,
@@ -246,7 +246,7 @@ export const work: Work[] = [
     "status": "Research prototype · October 2026",
     "summary": "Comparing an original boundary representation with an independent geometry engine.",
     "question": "Can exact planar geometry and analytic curved boundaries share a reliable topology model?",
-    "finding": "54 OCCT comparisons passed. Maximum volume difference: 2.73 × 10⁻¹² mm³ across the tested cases.",
+    "finding": "My geometry code passed all 54 comparisons with Open CASCADE. The largest difference in calculated volume was 2.73 × 10⁻¹² mm³.",
     "image": {
       "src": "/artifacts/shared-topology.png",
       "width": 2100,
@@ -322,7 +322,7 @@ export const work: Work[] = [
     "status": "Training experiment · October 2026",
     "summary": "Measuring how well a trained splat reproduces synthetic views of an apartment mesh.",
     "question": "How faithfully can Gaussian splats reproduce a captured space represented by a textured mesh?",
-    "finding": "After scene-specific cleanup: 34.60 dB PSNR and 0.9718 SSIM on the same 12 synthetic evaluation views.",
+    "finding": "Removing 1,122 oversized splats reduced haze. Image quality rose from 32.25 to 34.60 dB PSNR on the same 12 synthetic views of an apartment.",
     "image": {
       "src": "/artifacts/splat-evaluation.svg",
       "width": 593.3975,
@@ -410,7 +410,7 @@ export const work: Work[] = [
     "status": "10-use-case benchmark · October 2026",
     "summary": "Comparing general LLMs and a decision-model hybrid across retrieval, tool routing, arithmetic, classification, and other tasks.",
     "question": "When should an agent use a specialized decision model instead of another general-model call?",
-    "finding": "In a 60-run synthetic benchmark, Decisions + Astra completed 20/20 tasks at 22% lower estimated cost than Astra. Gains concentrated in bounded choices; many file-based tasks still needed Astra.",
+    "finding": "Across ten synthetic use cases, Astra and the hybrid each passed 20 of 20 trials. Adding a decision model cut estimated cost by 22%, but file searches still relied on Astra.",
     "image": {
       "src": "/artifacts/decision-use-cases.svg",
       "width": 1000,
@@ -548,7 +548,7 @@ export const work: Work[] = [
     ]
   },
   {
-    "finding": "61 logged epochs. Final validation mAP@50-95: 82.16%; no physical-gameplay claim.",
+    "finding": "After 61 epochs, my chess-piece detector reached 82.16% mAP@50–95 on validation images. I still need a separate test to measure performance on a physical board.",
     "evidence": {
       "label": "Historical validation",
       "summary": "Original run log, final recorded epoch. Validation results are not a fresh held-out test.",
@@ -725,7 +725,7 @@ export const work: Work[] = [
     "links": [
       {
         "label": "Source and runnable demo",
-        "href": "https://github.com/ichen27/restaurant-call-agent"
+        "href": "https://github.com/ichen27/mei.ai"
       }
     ]
   },

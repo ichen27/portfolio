@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PortfolioShell } from "@/components/portfolio-shell";
-import { allWork, developmentWork } from "@/lib/work";
+import { allWork, cloudflare, developmentWork } from "@/lib/work";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return allWork.map(({ slug }) => ({ slug })); }
@@ -15,11 +15,12 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const item = allWork.find(entry => entry.slug === slug);
   if (!item) notFound();
-  const section = developmentWork.some(entry => entry.slug === slug) || slug.startsWith("cloudflare-") ? "Development" : "Research";
+  const section = cloudflare.includes(item) ? "Experience"
+    : developmentWork.includes(item) ? "Development" : "Research";
   const sectionHref = `/${section.toLowerCase()}/`;
   return (
     <PortfolioShell active={section}><article className="case-study">
-      <nav aria-label="Breadcrumb"><Link href={sectionHref}>← Ivan Chen / {section}</Link></nav>
+      <nav aria-label="Breadcrumb"><Link href={sectionHref}>← {section}</Link></nav>
       <header>
         <p className="work-meta">{item.area} · {item.status}</p>
         <h1>{item.title}</h1>
@@ -29,22 +30,22 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
       </header>
       {item.image && <figure>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <a href={item.image.src} aria-label="Open full-resolution figure"><img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} /></a>
+        <a href={item.image.src} aria-label={`Open full-size figure. ${item.image.alt}`}><img loading="lazy" src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} /></a>
         <figcaption>{item.image.caption}</figcaption>
       </figure>}
       {item.evidence && <section className="evidence" aria-labelledby="results-heading">
         <h2 id="results-heading">{item.evidence.label}</h2>
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0} role="region" aria-labelledby="results-heading">
           <table><caption>{item.evidence.summary}</caption>
             <thead><tr>{item.evidence.headers.map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
             <tbody>{item.evidence.rows.map(row => <tr key={row[0]}>{row.map((value,i) => i === 0 ? <th scope="row" key={i}>{value}</th> : <td key={i}>{value}</td>)}</tr>)}</tbody>
           </table>
         </div>
-        <a className="data-link" href={item.evidence.download}>Download the recorded data ↗</a>
+        <a className="data-link" download href={item.evidence.download}>Download the recorded data ↓</a>
       </section>}
       {item.additionalFigures?.map(figure => <figure key={figure.src}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <a href={figure.src} aria-label="Open full-resolution figure"><img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} /></a>
+        <a href={figure.src} aria-label={`Open full-size figure. ${figure.alt}`}><img loading="lazy" src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} /></a>
         <figcaption>{figure.caption}</figcaption>
       </figure>)}
       {item.flow && <figure className="flow-figure"><ol className="flow">{item.flow.map(step => <li key={step}>{step}</li>)}</ol><figcaption>{item.status === "Design in progress" ? "Proposed workflow." : "A simplified view of the workflow described below."}</figcaption></figure>}

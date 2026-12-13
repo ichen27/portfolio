@@ -109,3 +109,29 @@ const development=fs.readFileSync(path.join(root,"development/index.html"),"utf8
 for(const title of ["ClearFlow","CuseSublets","Personal Inbox","Launchpad","Restaurant Call Agent","Enterprise Knowledge Base"]) assert(development.includes(title));
 assert(!home.includes("advice") && !fs.readFileSync(path.join(root,"work/decision-models/index.html"),"utf8").includes("advice"));
 console.log("Compared 60 runtime runs, 11 official problem categories, and verified four separate portfolio pages.");
+
+const pageMarkup = route => fs.readFileSync(path.join(root,route,"index.html"),"utf8").split("</main>")[0].replaceAll("<!-- -->","");
+const overview = pageMarkup("");
+const studies = pageMarkup("research");
+for (const id of ["work", "research", "development", "experience", "about"]) {
+  assert(overview.includes(`id="${id}"`), `Missing homepage section #${id}`);
+}
+for (const target of ["work/restaurant-ordering/", "work/handshake-benchmarks/", "resume.pdf"]) {
+  assert(overview.includes(`href="/${target}"`), `Missing featured link to ${target}`);
+}
+assert(overview.includes("15 handicap") && overview.includes("Cloudflare"));
+assert(overview.indexOf('id="main"') > overview.indexOf("</nav>"), "Skip link must bypass navigation");
+for (const slug of researchSlugs) assert(studies.includes(`href="/work/${slug}/"`));
+for (const slug of ["cloudflare-metrics", "cloudflare-forecasting"]) {
+  const page = pageMarkup(`work/${slug}`);
+  assert(page.includes('class="back-link"><a href="/experience/"'), `Incorrect return link for ${slug}`);
+}
+const methods = JSON.parse(fs.readFileSync("public/artifacts/handshake-methods.json","utf8"));
+for (const page of [overview, studies]) {
+  const counts = [...page.matchAll(/class="attempts">.*?<span>(\d+\/\d+)<\/span>/g)].map(m => m[1]);
+  assert.deepEqual(counts, methods.rows.flatMap(row => [row.before, row.after].map(v => `${v.solved}/${v.total}`)));
+}
+for (const total of runtime.totals) assert(studies.includes(total.estimatedUsd.toFixed(4)));
+assert(studies.includes(splat.cleaned_metrics.psnr.toFixed(2)) && studies.includes(splat.cleaned_metrics.ssim.toFixed(4)));
+assert(!studies.includes("NaN") && studies.includes("82.16%"));
+console.log("Homepage, study comparisons, published data and experience navigation verified.");

@@ -12,9 +12,10 @@ npm run build
 npm run test:export
 ```
 
-Research is app/page.tsx (also /research/); /development/, /experience/ and /about/ are dedicated pages.
-components/portfolio-shell.tsx owns shared navigation and active state. Study copy, featured research, and development selections are in lib/work.ts.
-The homepage also includes experience and a short personal About me section.
+The homepage introduces Ivan and features a study, a software project, selected roles and a personal note.
+The full collections live at `/research/`, `/development/`, `/experience/` and `/about/`.
+`components/portfolio-shell.tsx` handles navigation. Edit study and project content in `lib/work.ts` and roles in `lib/experience.ts`.
+`components/research-figure.tsx` renders compact comparisons at build time from the published records in `public/artifacts/`.
 Research entries require a measured finding, actual figure, results table, and downloadable data.
 Run scripts/prepare-research.py on the mini to regenerate numeric extracts from original experiments;
 use matplotlib with scripts/render-research.py to regenerate their figures.
