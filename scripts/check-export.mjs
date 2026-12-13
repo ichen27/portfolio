@@ -11,6 +11,7 @@ for (const file of htmlFiles) {
   for (const [,raw] of html.matchAll(/(?:href|src|poster)="([^"]+)"/g)) {
     if (!raw.startsWith("/") || raw.startsWith("//")) continue;
     const url = new URL(raw.replaceAll("&amp;","&"), "https://ivanzhchen.com");
+    assert(!url.pathname.endsWith(".html"), `Link to the public directory URL instead of an HTML filename: ${raw}`);
     const target = path.join(root, decodeURIComponent(url.pathname));
     const resolved = fs.existsSync(target) && fs.statSync(target).isFile() ? target : path.join(target,"index.html");
     assert(fs.existsSync(resolved), `Broken local link in ${file}: ${raw}`);
@@ -172,8 +173,9 @@ for (const slug of fs.readdirSync(path.join(root,"work"))) {
   assert(index.includes(`href="/work/${slug}/#demo"`), `Missing demo shortcut: ${slug}`);
 }
 assert.equal(experiments, 15);
-assert(pageMarkup("work/swingscope").includes('href="/showcase/flight.html"'));
-assert(fs.readFileSync(path.join(root,"showcase/flight.html"),"utf8").includes("Spin axis"));
+const simulatorLinks = pageMarkup("work/swingscope").match(/href="\/showcase\/flight\/"/g);
+assert.equal(simulatorLinks?.length, 2, "Both SwingScope launch links must use the public directory URL");
+assert(fs.readFileSync(path.join(root,"showcase/flight/index.html"),"utf8").includes("Spin axis"));
 console.log("Checked 20 articles, demo links, navigation, 15 interactive exhibits and flight simulator.");
 const calendar = JSON.parse(fs.readFileSync("lib/activity.json", "utf8"));
 assert.equal(new Date(calendar.start).getUTCDay(), 0);

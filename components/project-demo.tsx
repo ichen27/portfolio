@@ -98,7 +98,7 @@ export function ProjectDemo({ item }: { item: Work }) {
       )}
       {!config && item.videos && <DemoClip name={item.videos[0]} />}
       {item.slug === "swingscope" && (
-        <a className="flight-launch" href="/showcase/flight.html">
+        <a className="flight-launch" href="/showcase/flight/">
           Launch the interactive flight simulator ↗
         </a>
       )}
