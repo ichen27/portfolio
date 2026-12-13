@@ -60,3 +60,32 @@ Development: canonical registered project READMEs and vault design notes establi
 Geometry, reconstruction and vision now explain their role in larger research programs before showing bounded experiments. Apartment context uses the repo's documented 48 RGB versus 357 RGB-D trials and explicitly distinguishes unmatched inputs from a controlled algorithm comparison.
 
 Navigation is now four separate routes, using normal accessible links and aria-current: /research/, /development/, /experience/, /about/. Root mirrors Research. Work pages retain their URLs and return to the appropriate section page.
+
+## December 13, 2026 · selected work
+
+The current profile supersedes the October homepage order and the earlier harness placeholder. The public résumé uses Ivan Chen’s supplied December CV, career notes and project results. Keep aggregate figures, demo screenshots and public research separate from company documents, real member records, private datasets and phone numbers.
+
+- **Cloudflare.** FlareNet won the 2026 Global Intern Hackathon as a team. The CV places 240+ interns at the event across five cities. The flood context comes from Ivan’s own cover letter. No claim of emergency-service deployment.
+- **Handshake.** The CV and the October career record agree on 98% code quality across 80+ merge requests. The separate archived study covers 17 tasks and 85 attempts. The 60-run decision-model comparison is a different experiment.
+- **Practice.** The supplied December 13 NeetCode dashboard shows 125 overall and 58 within NeetCode 250, including 25 easy and 33 medium. The linked GitHub repository is a sample of solutions. Do not sum the two totals or infer a separate LeetCode count.
+- **Slice OS.** The public app manifests list [11 wiki tools](https://github.com/ichen27/slice-wiki/blob/ac744a1d53d6e103d8cc1a09553a30cdd2abf5f4/app/app.json) and [12 scheduling tools](https://github.com/ichen27/slice-interview-scheduling/blob/28cec410d018a147effa444e663ad187c4fd8a60/app/app.json). These are feature counts. No user adoption or time savings were measured. The private skill and firm data stay outside this repository.
+- **Nightshift.** [Recorded status and checks](https://github.com/ichen27/nightshift/tree/5d9d3a157f68c26eb3f1553417ec3e82fa94af5b). Reproduce the 115 passing checks with Node 25 and `node --test tests/rules.test.mjs tests/nightly.test.mjs tests/measure.test.mjs tests/report.test.mjs` at that revision. External services in workflow tests use test doubles. The supervised pull request was left open.
+- **Understudy.** [Experiment record](https://github.com/ichen27/physical-ai-research/tree/b5cb924877c5e88fe3805b4d27d4edc782219161). Tables 2 and 3 supply the numeric extract in `pickups.json`. Student simulation results have different sample sizes for positive and empty scenes. Count only attempted pickups in the hardware table. Two successful live-camera pickups in three attempts are preliminary observations.
+- **SwingScope.** [BallNet training record](https://github.com/ichen27/golf-launch-monitor-ios/blob/6591cdbd16ddc7c718292c3206d96d4f85ac55b5/docs/SHOTS.md). The separate flight study uses the original aggregate `examples/analytics/flight.json`, grouped by date. The target is normalized virtual carry. Physical camera accuracy and outdoor landing accuracy remain untested.
+- **Mei.ai and board games.** [Mei.ai](https://github.com/ichen27/mei.ai/tree/6eb13ccf9b81f91a8f2ce0e0fb84bbccd2a0736a) uses a scripted public demo. [Checkers footage](https://github.com/ichen27/lerobot-chess-player/tree/4aa84ca64924437c25b792ed9b9bfc8fcbf01ff0/docs/media) documents an earlier physical prototype, separate from the chess training CSV. No live restaurant traffic or ACT demonstration counts are claimed.
+
+### Media in public/showcase
+
+All media below are Ivan’s project artifacts from the public revisions linked above. Browser videos are silent H.264 MP4s with a JPEG poster from one second in. Each is user-controlled and has a text description.
+
+| File | Original in source project |
+| --- | --- |
+| wiki.png | Slice Wiki · docs/images/graph-desktop.png |
+| scheduling.png | Slice Interview Scheduling · docs/images/review.png |
+| nightshift.png | Nightshift · docs/screenshots/nightshift.png |
+| arm.mp4, teacher.mp4, arm-runs.png | Understudy · docs/media/real-student-view.gif, results/pickup/2026-11-24-claw/mujoco-pickup.mp4, docs/figures/real-arm-runs.png |
+| golf.mp4 | SwingScope · examples/tracking.mp4 |
+| mei.mp4 | Mei.ai · docs/images/walkthrough.webm |
+| checkers.mp4 | Little Robot Checkers Player · docs/media/checkers-prototype.mp4 |
+
+MIT notices for Slice Wiki, Interview Scheduling, Nightshift and Understudy appear in [media notices](../public/showcase/NOTICE.txt). Other materials retain their original rights. The SwingScope clip uses synthetic camera footage only.
