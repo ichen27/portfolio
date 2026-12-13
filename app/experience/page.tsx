@@ -2,6 +2,16 @@ import Link from "next/link";
 import { PortfolioShell } from "@/components/portfolio-shell";
 import { Award } from "@/components/award";
 import { experience } from "@/lib/experience";
+import { demoLabel } from "@/lib/demos";
+
+const roleStories: Record<string, [string, string][]> = {
+  "Handshake AI": [["handshake-benchmarks", "Benchmark methods & results"]],
+  "Slice Consulting": [["slice-os", "Slice OS product story"]],
+  Cloudflare: [
+    ["cloudflare-metrics", "Business metrics"],
+    ["cloudflare-forecasting", "Forecasting"],
+  ],
+};
 
 export const metadata = { title: "Experience — Ivan Chen" };
 
@@ -23,16 +33,12 @@ export default function ExperiencePage() {
             <div className="experience-top"><h2>{company}</h2><span className="date">{date}</span></div>
             <p className="role">{role}</p>
             <p>{description}</p>
-            {company === "Handshake AI" && (
-              <p className="small-links"><Link href="/work/handshake-benchmarks/">Benchmark methods & results →</Link></p>
-            )}
-            {company === "Slice Consulting" && <p className="small-links"><Link href="/work/slice-os/">Slice OS product story →</Link></p>}
-            {company === "Cloudflare" && (
-              <p className="small-links">
-                <Link href="/work/cloudflare-metrics/">Business metrics →</Link>
-                <Link href="/work/cloudflare-forecasting/">Forecasting →</Link>
+            {roleStories[company]?.map(([slug, title]) => (
+              <p className="small-links" key={slug}>
+                <Link href={`/work/${slug}/`}>{title} →</Link>
+                <Link href={`/work/${slug}/#demo`}>{demoLabel(slug)} ↗</Link>
               </p>
-            )}
+            ))}
           </article>
         ))}
       </section>

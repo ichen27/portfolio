@@ -182,13 +182,18 @@ export const work: Work[] = [
     "slug": "cad-application",
     "title": "Building a CAD application",
     "area": "Geometry",
-    "status": "Backend foundation",
+    "status": "Modeling alpha",
+    image: {src:"/showcase/bracket.png",width:1440,height:1060,alt:"The wider bracket in the WebGL viewer with three circular holes",caption:"The 120 mm revision in the modeling application. The editable parameters sit beside the saved part."},
+    links: [
+      {label:"Run the modeling alpha",href:"https://github.com/ichen27/fusion-recreation/blob/main/docs/modelling-alpha.md"},
+      {label:"Editable bracket, STEP, STL and validation report",href:"https://github.com/ichen27/fusion-recreation/tree/main/examples/ai-cad/bracket"}
+    ],
     "summary": "An editable modeling system with constrained sketches, feature history, and dependable saves.",
     "question": "What must stay true when a sketch changes and every dependent feature rebuilds?",
     "sections": [
       {
         "title": "The foundation",
-        "text": "I’m building a CAD application around an original C++20 backend, using OCCT/OCAF for geometry and document operations and planeGCS for sketch constraints. The tested workflow creates a line sketch, extrudes it, adds a centered through hole, changes a dimension, and saves and reopens the result."
+        "text": "My earlier CAD foundation used C++20 with OCCT/OCAF for geometry and document operations and planeGCS for sketch constraints. The tested workflow creates a line sketch, extrudes it, adds a centered through hole, changes a dimension, and saves and reopens the result."
       },
       {
         "title": "More than a viewport",
@@ -196,11 +201,11 @@ export const work: Work[] = [
       },
       {
         "title": "What has been checked",
-        "text": "The foundation passed 11 native test groups and the sketch/edit/reopen/STEP fixture in Linux CI. The fixture’s maximum volume error was approximately 1.09 × 10⁻¹¹ mm³ against its reference values. These checks cover specific supported operations."
+        "text": "The C++ foundation passed 11 native test groups and the sketch/edit/reopen/STEP fixture in Linux CI. The fixture’s maximum volume error was approximately 1.09 × 10⁻¹¹ mm³ against its reference values. These checks cover specific supported operations."
       },
       {
-        "title": "Still to build",
-        "text": "This milestone is a bounded headless backend. The browser modeling workflow, general topology repair, and full assemblies remain ahead. It is separate from my original-kernel experiments."
+        "title": "The current Rust track",
+        "text": "The newer alpha uses my Rust engine and a WebGL viewer. It supports constrained profiles, extrusions and selected hole operations. STEP and STL exports carry the resulting shape. I keep the native document to preserve how the features were defined."
       }
     ],
     "flow": [
@@ -276,6 +281,7 @@ export const work: Work[] = [
       }
     ],
     "links": [
+      {label:"Modeling engine source",href:"https://github.com/ichen27/fusion-recreation"},
       {
         "label": "Download all 54 comparison records",
         "href": "/artifacts/geometry-validation.json"
@@ -610,6 +616,7 @@ export const work: Work[] = [
   },
   {
     "slug": "clearflow",
+    "videos": ["clearflow"],
     "title": "ClearFlow",
     "area": "Native macOS · Speech",
     "status": "Open-source application",
@@ -665,6 +672,7 @@ export const work: Work[] = [
       }
     ],
     "links": [
+      {label:"Marketplace source and local demo setup",href:"https://github.com/ichen27/cusesublets"},
       {
         "label": "3D reconstruction research",
         "href": "/work/spatial-capture/"
@@ -709,6 +717,7 @@ export const work: Work[] = [
   },
   {
     "slug": "knowledge-base",
+    "videos": ["knowledge"],
     "title": "Enterprise Knowledge Base",
     "area": "Knowledge systems · MCP",
     "status": "Open-source application",
@@ -729,6 +738,7 @@ export const work: Work[] = [
       }
     ],
     "links": [
+      {label:"Reproducible retrieval benchmark",href:"https://github.com/ichen27/enterprise-knowledge-base-system/blob/main/docs/benchmarks.md"},
       {
         "label": "Source and demo guide",
         "href": "https://github.com/ichen27/enterprise-knowledge-base-system"
@@ -766,6 +776,16 @@ export const work: Work[] = [
 ];
 
 export const cloudflare: Work[] = [
+  {
+    slug: "flarenet", title: "FlareNet", area: "Cloudflare · Product design", status: "2026 Global Intern Hackathon winner",
+    summary: "An emergency dispatch agent my team built for Cloudflare’s Global Intern Hackathon.",
+    question: "How can a reader tell which parts of a changing report are still trustworthy?",
+    sections: [
+      {title:"Reading a correction",text:"The first message contains a number. The second supplies a name. A system that merges the two has a more useful description, but it still lacks a timestamp. The third message changes what that number means. Keeping a short history lets a reader see why an apparently specific figure no longer answers the question."},
+      {title:"The product tradeoff",text:"A single current summary is easy to scan. A stream of individual messages preserves the evidence but asks the reader to reconcile every change. In this exercise I bring the latest interpretation and the unresolved question together, while keeping each original note one click away."}
+    ],
+    links:[{label:"Cloudflare internship and team award",href:"/experience/#flarenet"},{label:"Related research on conflicting evidence",href:"/work/handshake-benchmarks/"}]
+  },
   {
     "slug": "cloudflare-metrics",
     "title": "Professional Services business metrics",

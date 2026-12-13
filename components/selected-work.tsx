@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { demoLabel } from "@/lib/demos";
 import { getWork } from "@/lib/work";
 import { Play } from "lucide-react";
 
@@ -17,18 +18,19 @@ export function SelectedWork() {
       const clip = slug === "understudy" ? "teacher" : item.videos?.[0];
       const preview = clip ? {src: "/showcase/"+clip+".jpg", alt: slug === "understudy" ? "MuJoCo simulation of a robot picking up a ball" : "Golf ball tracking on a synthetic shot"} : item.image!;
       return <article key={slug}>
-        <Link href={`/work/${slug}/`}>
+        <Link href={`/work/${slug}/#demo`}>
           <span className={clip ? "project-preview film" : "project-preview"}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={preview.src} alt={preview.alt} loading="lazy"/>
             {clip && <span className="film-label"><Play size={12} fill="currentColor"/> {slug === "understudy" ? "Simulation + real arm" : "Synthetic replay"}</span>}
           </span>
-          <h3>{item.title} ↗</h3>
         </Link>
+        <h3><Link href={`/work/${slug}/`}>{item.title} ↗</Link></h3>
         <small>{label}</small>
         <p>{copy}</p>
         <div className="project-actions">
-          <Link href={`/work/${slug}/`}>{clip ? "Watch & read" : "Case study"} →</Link>
+          <Link href={`/work/${slug}/`}>Article →</Link>
+          <Link href={`/work/${slug}/#demo`}>{demoLabel(slug)} ↗</Link>
           <a href={source.href}>{slug === "slice-os" ? "Wiki code" : "Source"} ↗<span className="sr-only"> for {item.title}</span></a>
         </div>
       </article>;

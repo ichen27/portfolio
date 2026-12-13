@@ -1,0 +1,341 @@
+// Each essay opens with a worked example. The original project notes and figures
+// are interleaved at render time so the observations stay beside their sources.
+export type Chapter = [string, ...string[]];
+type Essay = { headline: string; opening: Chapter; analysis: Chapter; next: string };
+
+export const articles: Record<string, Essay> = {
+  "slice-os": {
+    headline: "Building an operating system for a consulting firm",
+    opening: [
+      "The first week on a new team",
+      "A consultant preparing for a first interview needs three things. Which questions should I ask? How do we score the answers? Who can be in the room? The answers live in different places, and the people who knew last semester’s process may already have graduated.",
+      "A chatbot could answer the first question from an old document and sound perfectly convincing. A shared drive could hold the right document without explaining why it matters. I wanted a new team member to be able to follow a decision from a written rule to the place where the work actually happens.",
+      "That shaped my role at Slice. I led the platform work and built two apps that put the idea under pressure. The wiki asks how a person and an agent can share a source of truth. The scheduler asks where the agent’s authority should end once an action affects another person.",
+    ],
+    analysis: [
+      "Following one reply through the system",
+      "Consider a candidate who says they’re free “anything after 3 next week.” One example in our original requirements treated that as enough information to offer an interview. The confidence rules deducted 0.20 because the time omitted AM or PM. The same reply could enter two different workflows depending on which part of the brief an engineer read.",
+      "I chose the review path and captured that discrepancy in a test. The assistant preserves the supporting phrase alongside the extracted window. Scheduling code can then normalize times, check whether the panel’s availability is fresh and find overlapping slots. The coordinator still gets to read the words that produced the suggestion.",
+      "This division also changes how I would diagnose a bad offer. If the assistant read the sentence incorrectly, I can inspect the extraction. If the interpretation is sound but calendars conflict, I can replay the time calculation. If the right slot appears and the wrong email goes out, I need to examine the approval and delivery history.",
+      "The next product question is how much work the tool saves across a full recruiting round. I would track the share of interpretations people correct, time from reply to approved offer and how often a booking has to be reopened. Counting the tools tells me what an agent can reach. Those measures would tell me whether consultants actually benefit.",
+    ],
+    next: "knowledge-base",
+  },
+  "agent-harnesses": {
+    headline: "Who checks the coding agent’s work?",
+    opening: [
+      "The easiest patch to approve is a dangerous one",
+      "Suppose a maintenance agent opens a small pull request. It says it fixed a duplicate invoice line, added a regression test and ran the suite. Everything is green. I still don’t know whether the new test would have caught the original bug.",
+      "Nightshift grew from wanting to maintain several repositories without spending every morning reconstructing what happened overnight. I needed a system that could bring me a small, inspectable decision. I also needed a useful result on nights when leaving the repository alone was the right call.",
+      "I separated the part that proposes a change from the part that decides whether the evidence supports it. The first part can read code, write a patch and explain its intent. The second works from files, test outcomes and repository status that it can check independently. The interactive example above compresses that second job into four switches.",
+    ],
+    analysis: [
+      "What a failed replay can teach me",
+      "In the invoice example, a test that constructs two different line identifiers might pass before and after the patch. The agent has produced a tidy example of the happy path. It has given me no reason to believe the duplicate path changed. Repeating the same identifier makes the distinction visible.",
+      "A failed run also needs interpretation. A machine can lack a dependency. A test can depend on the time of day. A new assertion can refer to a helper that only exists on the patched branch. I want the reviewer to see the underlying run and decide whether it failed for the reason we care about.",
+      "That is why the report keeps proposals visible. A person can investigate a change that exceeded scope or inspect a repository whose baseline was already failing. I limit each project to one small change and bound the number of open proposals so one difficult repository cannot fill the queue.",
+      "A useful longer evaluation would follow proposed changes through human review. I would record which decisions reviewers reverse, how often a fix regresses and how much time it takes to understand a report. A high merge count on its own could reward exactly the wrong behavior.",
+    ],
+    next: "handshake-benchmarks",
+  },
+  understudy: {
+    headline: "From 4,096 simulated arms to one real pickup",
+    opening: [
+      "What the teacher gets for free",
+      "In a simulator I can ask for the exact center of a golf ball at every instant. On my desk the arm has a small camera attached to its wrist. Every movement changes the camera’s view, and at the moment the gripper closes, the ball can fill the frame. The sensor gets harder to interpret just when the policy needs to finish the job.",
+      "I split the experiment into two questions. Can a controller learn the motion with privileged information? Can a smaller network recover enough of that behavior from the view a real robot gets? Separating the questions gave me a way to locate failures before trying them on hardware.",
+      "I used a ROBOTIS OMX arm, a foam golf ball and a tabletop. I counted a lift separately from holding the ball through the end of a trial. An arm that briefly bumps the ball into the air can look successful on a loose metric. I wanted to inspect what happened after the fingers closed.",
+    ],
+    analysis: [
+      "A second simulator exposed a shortcut",
+      "An early policy lifted the ball on every trial in its original setup. When I tested with simulated servos six times as stiff, that figure fell to 6%. The controller had learned to rely on a particular response from the joints. A stronger score in that same environment would have concealed the dependency.",
+      "I varied the physical parameters and examined contact in MuJoCo. The simulated fingers also had a geometry problem. Approximating a curved claw by its outer hull fills in the space where the ball needs to sit. Reworking the finger geometry changed which grasps were possible.",
+      "The student introduced a different problem. If it drifts slightly off the teacher’s path, it sees pictures the teacher rarely visited. In each DAgger round I let the student reach those unfamiliar states, asked the teacher for the action there and added the pair to the training set. That makes recovery part of the examples.",
+      "The physical trials use the same ball and desk. I changed the setup between runs, so pooling them into a single percentage would obscure which parts of the task the model actually performed. The most demanding group is the three attempts where live wrist images guided the motion throughout.",
+    ],
+    next: "vision-training",
+  },
+  swingscope: {
+    headline: "How far can one phone see a golf shot?",
+    opening: [
+      "Two experiments behind a single tracer",
+      "When I hit a ball into a practice net, I see the first few feet of a shot and almost none of its flight. I wanted to play the rest of that shot back on a phone. The tempting first step is to draw a convincing arc. The more useful first step is to ask what measurements could justify that arc.",
+      "I separated the system into a launch monitor and a flight model. The first estimates speed, elevation and horizontal direction from a camera burst. The second takes launch conditions and predicts a path. Testing them independently let me ask a specific question about each failure. Did I misread the ball, or did the flight calculation turn good inputs into a bad prediction?",
+      "The replay shows the camera experiment with synthetic images. The downloadable table starts later in the pipeline, with launch readings already supplied. You can vary one of those inputs in the interactive flight study. Its coefficients are illustrative, so use the recorded comparison for the measured results.",
+    ],
+    analysis: [
+      "A shot can start straight and finish wide",
+      "In the flight study, leave the initial direction at zero and move the spin axis from one side of zero to the other. The top view changes even though the initial heading stays fixed. Two shots with similar first frames can finish on opposite sides of the target.",
+      "I kept 274 complete normalized virtual-range shots from 1,569 input rows. The six recording dates contributed very different numbers of shots. The largest contributed 115, while another contributed one. I held out one date at a time and fit the model on the other five. This keeps neighboring shots from one session together during evaluation.",
+      "It also limits what I can conclude. The pooled average gives the largest session much more weight than the smallest. Different players shared sessions, so the split cannot establish performance for a new golfer. The target itself is a normalized range calculation.",
+      "The result changes a product decision. If I know very little about spin, reporting a precise landing spot can give the player confidence I haven’t earned. I would show the measured launch and let a golfer explore a range of plausible flights before presenting a single line as coaching feedback.",
+    ],
+    next: "understudy",
+  },
+  "restaurant-ordering": {
+    headline: "From a phone call to a kitchen ticket",
+    opening: [
+      "A phone order is an editable conversation",
+      "A customer asks for two orders of something, changes one of them, asks about a side and remembers a pickup time just as the conversation is ending. At my parents’ restaurant, the person on the phone has to keep that entire evolving order straight while the counter and kitchen are still moving.",
+      "I started Mei.ai with a narrower goal than handling every kind of restaurant call. I wanted the staff member who receives an order to have a clear answer to three questions. What did the customer confirm? What can we actually prepare? Has somebody already accepted it?",
+      "That last question is easy to miss in a voice demo. The customer hears a single conversation. The software sees a sequence of messages, model tool calls and network responses. A repeated request can produce two tickets even when the spoken interaction sounded flawless.",
+    ],
+    analysis: [
+      "Where an order becomes durable",
+      "In the phone integration, a Twilio audio bridge connects the call to a real-time agent. The agent can ask for menu information and propose a structured order. The order service checks the proposal against menu rules. The staff interface reads the resulting state and follows the ticket through preparation and pickup.",
+      "A useful failure to rehearse is a lost acknowledgment. Suppose order creation succeeds but the caller receives no response. A retry should recover the first result. Creating another order would turn a network problem into duplicated kitchen work. That is why I care about retry behavior and allowed transitions as much as the transcript.",
+      "The public build makes that workflow inspectable without access to a restaurant. Each visitor gets an isolated in-memory workspace. Sample conversations exercise the shared order logic and event stream. A reset restores the starting menu and tickets.",
+      "The next validation step is to follow a provider-backed call from the first audio packet to the final staff acknowledgment. I would record corrections, requests for a human, duplicate tickets and differences between confirmed items and kitchen output. A completed conversation alone would miss all four.",
+    ],
+    next: "slice-os",
+  },
+  clearflow: {
+    headline: "Dictation that remembers where you were typing",
+    opening: [
+      "The last inch of a voice interface",
+      "I press a shortcut with the cursor in an editor, speak a paragraph and switch windows while transcription finishes. Which application should receive the text? The speech recognizer can get every word right and still leave me with a serious problem if those words appear in the wrong place.",
+      "That edge case shaped ClearFlow. I wanted a native macOS utility that could start from the keyboard, run speech recognition on hardware I control and return the words to the field where I was working. The visible interface is small because most of the design work lives between the shortcut and the final insertion.",
+      "In the walkthrough, follow the sample recording bar as the editor moves from idle to recording and then to transcription. The waveform and text are synthetic. The point of the clip is to show what information the user has at each stage.",
+    ],
+    analysis: [
+      "Designing for interruptions",
+      "I treat capturing speech, obtaining a transcript and inserting it as separate steps. A failed request should leave the recording recoverable. A successful request followed by a failed insertion should leave the words available. A change of focused window should never force a guess about the intended destination.",
+      "The application saves the transcript before insertion when history is enabled. If the target changes or insertion cannot be verified, the text stays available for a manual paste. Unfinished recordings can be recovered or explicitly discarded from the app.",
+      "Local inference changes the operational tradeoff. Whisper runs through MLX on Apple Silicon. Keeping the model resident avoids loading the weights again for each short recording, at the cost of memory even between requests. The current workflow transcribes after the user stops speaking. It makes no promise about the delay before a first streaming token.",
+      "If I were evaluating the product across editors, I would measure successful insertion into the intended field, recovery after a forced interruption and time from releasing the shortcut to usable text. A transcription benchmark by itself leaves out most of that experience.",
+    ],
+    next: "restaurant-ordering",
+  },
+  "knowledge-base": {
+    headline: "Can an agent find every source it needs?",
+    opening: [
+      "Follow the answer back to a line",
+      "Imagine asking an assistant how to roll back a deployment. It finds a runbook, quotes a command and sounds confident. A later incident note says the procedure changed for one service. The first source was relevant. It was also insufficient.",
+      "I built Enterprise Knowledge Base around the distance between a search result and the original passage. The workspace keeps notes as Markdown. A person can read and edit them, a command-line client can search them and an agent can request evidence through MCP. Each route needs to preserve the path back to the same files.",
+      "In the recorded demo, the Engineering workspace contains synthetic notes. A search for deployment rollback leads to a specific file and a location within it. That makes the result useful even when the reader disagrees with the ranking.",
+    ],
+    analysis: [
+      "The difference between finding one source and finding all of them",
+      "I evaluated the Go BM25 search index with the cutoff fixed at five results. For a question supported by several sessions, I counted both whether any required session appeared and whether all of them appeared. The gap is where an assistant might produce a plausible but incomplete answer.",
+      "On 470 eligible LongMemEval questions, at least one source appeared 456 times. All required sources appeared 390 times. On 1,438 eligible LoCoMo questions, those counts were 1,296 and 1,137. On a 462-question ConvoMem subset, both counts were 436.",
+      "Those are retrieval measurements. The index saw dialogue text, speaker information and timestamps. The adapter kept gold answers, evidence labels and generated summaries out of the indexed text. I excluded abstention and other categories that did not match the retrieval question, and used only the selected question’s evidence within each ConvoMem case.",
+      "A useful follow-up would separate misses caused by vocabulary from misses caused by the five-result budget. When a question requires six distinct sessions the all-evidence metric cannot succeed at five, however good the ranker is. I would stratify by evidence count before deciding whether a different model is warranted.",
+    ],
+    next: "decision-models",
+  },
+  cusesublets: {
+    headline: "A sublet has to fit more than a budget",
+    opening: [
+      "The week that breaks a match",
+      "A Syracuse student needs a place from June through August. The cheapest listing on the map ends in July. Another covers all three months but costs more than the student can spend. A third looks ideal until the renter learns the host is still waiting for permission to sublet.",
+      "I built CuseSublets around the difference between finding something interesting and finding something that can actually work. I wanted a seeker to compare neighborhoods and prices, describe what they needed and carry a conversation into an offer without losing the dates that made the listing relevant.",
+      "Try the example with the same budget and two different summer windows. The Westcott listing spans both. The less expensive South Campus option drops out when August becomes necessary. The sample uses complete months to make the boundary visible. The application handles requests for specific dates.",
+    ],
+    analysis: [
+      "A marketplace has several versions of the truth",
+      "A renter sees a public listing. A host sees messages, requests and the status of offers. A reviewer sees evidence that should never appear in the public gallery. Each view describes the same transaction, but a change in one view can invalidate assumptions in another.",
+      "For example, replacing a lease document should trigger a fresh review. Otherwise the interface could display a decision made on a document that no longer exists. Similarly, two overlapping requests can look reasonable separately. Accepting one should change what the host can promise the other renter.",
+      "I used Cloudflare Workers for the application and API, D1 for structured state and R2 for files. The product needs distinct treatment for public photos and protected documents. A reviewer also needs to know the reason for a decision and which evidence was available at the time.",
+      "The local demo includes simulated payment and agreement states. I would measure progress by tracking how often a search yields a date-compatible result, how many conversations reach an offer and where either party has to start over. Those questions are more informative than the number of listing views.",
+    ],
+    next: "walkthroughs",
+  },
+  messaging: {
+    headline: "A read message can still need an answer",
+    opening: [
+      "What belongs in the queue?",
+      "An email asks for slides. I open it on my phone. Later, a teammate tells me in a group chat that they sent the slides themselves. The email is read, the request is resolved and the evidence for those two facts lives in different places.",
+      "I built Personal Inbox to separate a provider’s view of a message from my decision about what I owe someone. A notification tells me something arrived. A conversation history tells me who said what. Neither one, by itself, reliably tells me what I need to do next.",
+      "The example above gives three fictional conversations different review states. Change the first one to Done, open another thread and return. The original wording stays intact. Only the assessment changes. That distinction is what I wanted to preserve when building a local view across multiple services.",
+    ],
+    analysis: [
+      "Why the first version stops at review",
+      "An incoming message might be present in an imported snapshot and then arrive again through a connected account. If ingestion creates a fresh task on every observation, each sync can undo work the reader already did. If it collapses similar messages too aggressively, two genuinely different requests disappear into a single thread.",
+      "My design separates three decisions. First, which source produced this record and how current is it? Second, what conversation does it belong to? Third, does the person reviewing it still need to respond? Only the last decision belongs to the review queue. A new observation may justify asking the question again without silently rewriting the earlier answer.",
+      "Dot extends that idea to drafting. A useful draft would need to retrieve the commitment, identify its source and preserve the intended recipient even when a conversation changes channels. I would want the user to be able to edit the proposed words and inspect the destination together.",
+      "I would evaluate missed obligations and unnecessary reminders separately. Missing a request and surfacing one that is already resolved both cost time, but they call for different fixes. The implemented inbox remains read-only with respect to the connected services.",
+    ],
+    next: "launcher",
+  },
+  launcher: {
+    headline: "One place to find an app, another to find its tools",
+    opening: [
+      "A service can have a URL and still be unavailable",
+      "As I built more internal applications, I kept running into two practical questions. Where is the app I used last week? Which tool should an agent use to reach the same information? A list of bookmarks helps with the first until a process stops. A list of tool names helps with the second until two services expose the same name.",
+      "Launchpad and MCP Hub address different parts of that problem. One gives me an inventory of applications and the state of the processes behind them. The other gives a client a consistent place to discover tools, prompts and resources from multiple servers.",
+      "The example pairs two fictional services that both offer search. Try changing the availability of Notes, then give the tools distinct prefixes. The first action changes which backends can answer. The second changes whether the client can express what it wants unambiguously.",
+    ],
+    analysis: [
+      "Why discovery and health need separate records",
+      "A deployment manifest describes how a service is meant to start and where it keeps its data. It is useful before a process exists and after it crashes. A runtime observation tells me whether the process has started, whether the expected endpoint answers and where to look for a failure. Replacing the first with the second would make a broken application disappear exactly when I need to inspect it.",
+      "The hub has a related timing problem. Eager startup can make the first request fast but makes availability depend on starting more processes. Lazy startup defers that work. A first call may have to wait for the backend, and repeated failures need a stopping point so a single unavailable server doesn’t consume the whole request budget.",
+      "I want an inspector to answer a concrete debugging question. When a tool is missing, did the client ask for the wrong name, did two servers claim it, or did its backend fail to initialize? Those cases can look identical in a chat window. They require different interventions.",
+      "This is the part of the project that carries over to team software. A new maintainer should be able to discover a service, see who owns its configuration and diagnose its last failed start without asking the original author.",
+    ],
+    next: "slice-os",
+  },
+  "cad-application": {
+    headline: "A mounting plate that remembers why a hole is there",
+    opening: [
+      "One edit, three different intentions",
+      "Start with a 100 × 60 × 6 mm plate. Drill two holes near the lower corners and one near the top edge. Now widen the plate by 20 mm. A drawing of the original shape doesn’t tell you which features should move.",
+      "The left hole should keep its 12 mm margin. The right hole should move the full 20 mm. The upper hole should move only 10 mm because it belongs on the centerline. All three holes have the same diameter. Their relationships to the parent shape are different.",
+      "I built the editable example to expose those relationships. Use the slider above to change the width. It evaluates the same dimension rules in a small browser drawing. The full project includes a Rust modeling engine, an editable document, a browser viewer and typed commands that an MCP client can use.",
+    ],
+    analysis: [
+      "A preview has to be disposable",
+      "A user dragging a dimension can briefly pass through an invalid shape. An agent can propose a command based on a document that has changed since it last read the parameters. In both cases I want to inspect the proposed change before it replaces the last good revision.",
+      "The modeling workflow keeps the saved revision separate from a preview. Constraints drive the dependent coordinates. Saving advances history, and exports are tied to a revision. The browser and an agent can use the same underlying model without each inventing its own interpretation of an edit.",
+      "For the bracket I can check the volume independently. Multiply width by depth and thickness, then subtract the volume of three cylinders with radius 3 mm. At 100 mm the result is about 35,491.06 cubic millimeters. Widening by 20 mm adds exactly 7,200 cubic millimeters because the holes do not change size.",
+      "The export checks also inspect the center of each hole and a point in the surrounding material. Volume alone could pass with a hole in the wrong location. For future feature types, I would keep using both geometric checks and assertions about the relationships an edit must preserve.",
+    ],
+    next: "cad-kernel",
+  },
+  walkthroughs: {
+    headline: "When a missing wall looks like a doorway",
+    opening: [
+      "A question a photograph can’t settle",
+      "A housing listing can show a room from six angles and still leave it unclear how the bedroom connects to the hall. I wanted to know whether a reconstructed model could answer that kind of question before someone travels to an apartment.",
+      "The first useful interaction turned out to be inspection. In a rendered scene a break in a wall can mean an opening, a place where the camera never saw the surface or a reconstruction that discarded it. A smooth camera move can make every one of those explanations look equally plausible.",
+      "The cutaway above is a small, invented room. Orbit the view and hide part of the partition. The newly visible gap resembles a doorway. Restoring the strip shows how easily a viewer can tell the wrong story about the layout. No personal apartment footage is needed to reproduce the ambiguity.",
+    ],
+    analysis: [
+      "What the viewer needs to preserve",
+      "I separate the captured views, reconstructed surface and presentation layer. A captured image can tell me what was visible from one location. A mesh makes it possible to orbit and inspect relationships between surfaces. A rendered walkthrough chooses what to show a visitor. Each step can discard information the next person needs.",
+      "Clipping is useful because it gives the viewer a way to see behind a wall without pretending to remove the wall from the model. I can examine the outline from above, move closer to the apparent opening and then compare it with an original view. Downloading the surface makes a separate geometry check possible.",
+      "I also trained a Gaussian splat representation from synthetic views of a mesh. That experiment asks whether the appearance survives a change in representation. It cannot restore a room the camera never saw or certify that a passage is wide enough for furniture.",
+      "For a housing product, I would ask people to answer specific layout questions with photographs and then with a walkthrough. I would track both wrong answers and cases where a participant correctly says the evidence is incomplete. The second outcome is valuable when the alternative is a confident guess.",
+    ],
+    next: "spatial-capture",
+  },
+  "cloudflare-metrics": {
+    headline: "Making a dashboard number traceable",
+    opening: [
+      "What exactly changed?",
+      "A services leader sees average hours per account climb from one period to the next. Did similar accounts need more work? Did the mix shift toward larger accounts? Did a filter silently change the population? The same headline number can support three very different explanations.",
+      "During my Cloudflare internship I worked on an internal analytics application for Professional Services. I wanted someone reading a metric to be able to move from the headline to the underlying account or opportunity and understand why it was counted.",
+      "The example above uses five fictional accounts. Filter to existing customers and watch what happens to both total and average hours. The total falls because fewer accounts are included. The mean rises because the two accounts left in view each use more hours. No individual account changed.",
+    ],
+    analysis: [
+      "The contract between the card and the table",
+      "A metric needs a definition, a unit of analysis and a time window. A cohort defines which records can contribute. If the headline counts accounts and a drill-down shows opportunities, a single account with several opportunities can appear more than once. Adding the visible rows may no longer reproduce the card.",
+      "I wanted the selected cohort and period to survive each step from summary to trend to detail. That makes a small sample visible and gives a reviewer a way to challenge the calculation. The same principle applies to agent queries. If a tool returns a total without its scope, the next step in the conversation may compare incompatible populations.",
+      "Data availability also shaped the architecture. The early implementation let me explore what leaders wanted to inspect before all production data paths were available. Later work on batched refreshes brought a different question into focus. What should the reader see when only part of a new period has been ingested?",
+      "My acceptance test would start from a small fixture, recompute each headline from its included records and repeat after a cohort change. I would also interrupt a refresh and check that a partially updated period could never pass for a completed one. These are checks I would require before relying on an automated summary.",
+    ],
+    next: "cloudflare-forecasting",
+  },
+  "cloudflare-forecasting": {
+    headline: "Forecasting with information that existed at the time",
+    opening: [
+      "Why I changed the modeling plan",
+      "Imagine trying to predict a sale from the record that exists after the deal has closed. The final amount is known. The account notes include the outcome. A date may have been revised several times. The row looks wonderfully complete, but it contains information the original forecaster never had.",
+      "I started my Professional Services forecasting work at Cloudflare intending to learn from historical weekly snapshots. The central question became whether I could reconstruct the information available on each forecast date. A stage transition alone cannot tell me the earlier value of every field that influenced a judgment.",
+      "The calculator uses a fictional pipeline to show the alternative. Start with an amount and a historical close rate. Then consider a buyer asking to push a decision into next quarter. Change the reviewer’s adjustment. The baseline stays visible, so another person can reconstruct how much judgment entered the final number.",
+    ],
+    analysis: [
+      "Where I would spend the next week of engineering",
+      "For a category with plenty of history, the observed close rate can provide a useful reference. For a small group, a single deal can move that rate substantially. Falling back to a broader category and smoothing the rate trades some specificity for a less volatile baseline.",
+      "Qualitative context creates a separate problem. An account note may describe a procurement delay the historical rate cannot see. A language model can identify that passage and explain why it might matter. I want the reviewer to be able to accept the interpretation, disagree with it or decide the delay is already reflected in the baseline.",
+      "The most valuable artifact is the saved weekly snapshot. It needs the input population, the baseline, the edited forecast and the date of the decision. Once the period closes, I can compare both estimates with the same outcome. If I retain only the edited number, I cannot learn whether the intervention helped.",
+      "I would score signed error alongside absolute error over successive weeks. A forecast can be wrong in either direction by a similar amount while one reviewer consistently overestimates. That distinction is difficult to recover after the fact, which is why I prioritized preserving the decision history.",
+    ],
+    next: "cloudflare-metrics",
+  },
+  "handshake-benchmarks": {
+    headline: "What makes a coding problem hard for a model?",
+    opening: [
+      "A convincing solution can answer the wrong question",
+      "Consider a fictional repository with two sets of configuration rules. One is the default for the whole project. The other applies only to an archived release. A coding agent finds a complete example in the archive, implements it cleanly and passes the example checks. The implementation still changes the wrong behavior.",
+      "I care about this kind of error because the resulting code can look unusually persuasive. The hard step happened before the first line of code. The agent needed to decide which facts belonged to the task. Extending the list of rules will do little if it never has to make that choice.",
+      "At Handshake AI I wrote tasks, reference implementations and checks for coding agents. I used two different collections of evidence here. The local trials ask what happened when I revised particular tasks. The archived official evaluations show outcomes across a wider set of problem types. I keep the two populations separate throughout.",
+    ],
+    analysis: [
+      "Reading the distribution",
+      "Thirteen of the 17 archived tasks had no solved attempts. One had a single solve and three had two solves apiece. That distribution matters when reading the aggregate of seven solves in 85 attempts. It describes a small number of tasks where an agent occasionally found a passing solution.",
+      "The category filter shows another reason for caution. The software engineering category has two solves from five attempts, but those five attempts are repetitions on a single task. A ranking of fields would confuse repeated measurements on one example with coverage of a discipline.",
+      "A stronger follow-up would pair several independent tasks within each category, change one source of difficulty at a time and hold the time budget and grader fixed. I would also label failures by whether the solution chose the wrong evidence, implemented the right interpretation incorrectly, or simply ran out of time. A pass count alone cannot distinguish those causes.",
+    ],
+    next: "agent-harnesses",
+  },
+  "decision-models": {
+    headline: "When is an extra model call worth paying for?",
+    opening: [
+      "A small decision inside a large task",
+      "An agent reading a folder may need to decide which tool to call, interpret the resulting files and explain what it found. Only one of those steps is a choice from a short list. I wanted to know what would happen if a specialist handled that choice and left the open-ended work to a general model.",
+      "I compared three policies on the same fixtures. Astra and Luna are the general-model baselines. The hybrid uses a decision model for eligible choices and Astra for the surrounding work. I measured an entire run through the grader, including fallbacks. Counting just the specialist’s call would have made it look cheaper every time.",
+      "The interactive comparison starts with retrieval. Switch to tool routing and then file search. Those cases illustrate why the question is about the shape of the work as much as the price of tokens.",
+    ],
+    analysis: [
+      "Reading one case end to end",
+      "On tool routing the hybrid averaged about 0.23 seconds and $0.000028. Astra averaged 1.59 seconds and $0.00514. Both passed both repetitions. Here the choice of tool accounted for most of what the task required.",
+      "File search looked different. The hybrid averaged 4.66 seconds against Astra’s 3.59, with a slightly higher estimated cost. Selecting the action still left the work of using its output. The extra step had little opportunity to replace an expensive one.",
+      "Across the full comparison the hybrid made 60 calls and recorded 26 fallbacks. I would use fallback frequency as a diagnostic in the next experiment. A high rate may mean I am asking a specialist to make choices that depend on context it never received. It can also mean that deferring was the correct decision. Those possibilities need separate labels.",
+    ],
+    next: "handshake-benchmarks",
+  },
+  "vision-training": {
+    headline: "A good chess detector can still produce an impossible board",
+    opening: [
+      "The board is the unit of work",
+      "A detector sees a bishop. A chess engine needs to know which square it occupies, which side owns it and whether that position makes sense given the rest of the board. Between those two statements sit several decisions that an object detection score never measures.",
+      "I fine-tuned a chess-piece detector as one piece of a larger robotics problem. The experiment gave me a training curve and a practical lesson about label design. Even a correct prediction can fail to carry enough information for the next program in the chain.",
+      "Use the epoch slider to inspect the validation log. Precision describes the detections that were correct, while recall asks how much of the labeled set was found. The stricter mean average precision score aggregates across multiple overlap thresholds. Comparing those numbers helps separate finding a piece from locating it precisely.",
+    ],
+    analysis: [
+      "A stricter test for the next model",
+      "Suppose a piece is detected twice near the edge of a square. Choosing the higher confidence box can resolve a duplicate, but that rule alone cannot tell whether a second piece really occupied the neighboring square. A complete board reader also needs a camera-to-board mapping and a way to flag uncertain assignments.",
+      "I would evaluate that mapping on entire positions with different boards, lighting and camera angles. The most demanding measure is the share of positions with every occupied square and piece identity correct. I would separately count positions rejected for review. Otherwise a system can appear accurate by declining the hard frames.",
+      "The checkers prototype offers a simpler comparison. Its software uses OpenCV to identify colored discs and compares observations to legal moves. A calibrated reference image contains five orange and five gray discs. Checking all ten squares is a useful regression test for that image. Running consecutive turns on a moving physical board is a different experiment.",
+    ],
+    next: "understudy",
+  },
+  "cad-kernel": {
+    headline: "When does a collection of faces count as a solid?",
+    opening: [
+      "The missing face test",
+      "Take a closed box and remove the face pointing away from the camera. From the front, the two objects can render identically. A modeling kernel has to distinguish them before a later operation tries to compute a volume or cut a hole.",
+      "I wanted a common boundary representation that I could use across my planar and curved geometry experiments. A planar face and a cylinder have very different descriptions in mathematics. Once joined in a solid, they still need to agree about which edges they share and which side of each face contains material.",
+      "I treated conversion into a second geometry engine as an opportunity to look for disagreement. The comparison selector lets you inspect individual operations. Try a simple union and then a multi-step operation. The final topology depends on which earlier features survived the edit.",
+    ],
+    analysis: [
+      "Why I kept several independent checks",
+      "Counting vertices, edges and faces is a quick way to catch a change in structure. For a closed cube, eight vertices minus twelve edges plus six faces gives two. A through hole can change that value even when the boundary still forms a single connected shell. The expected topology depends on the operation.",
+      "Area and signed volume ask different questions. Moving a hole can preserve both totals, so I also sampled surface points and measured distances in both directions. Sampling in only one direction can overlook a surface present in one representation and missing in the other.",
+      "For a new class of Boolean operation, I would start by constructing an intentionally bad result that each check ought to catch. I would then vary contact and tolerance around the boundary where the topology should change. A validator is much easier to trust when I can show a nearby example that it refuses.",
+    ],
+    next: "cad-application",
+  },
+  "spatial-capture": {
+    headline: "What disappeared when I removed 1,122 splats?",
+    opening: [
+      "A small number of very large errors",
+      "The apartment model had almost 1.5 million Gaussian primitives. A thin layer of colored haze appeared across parts of the render. Increasing the number of training steps seemed like an obvious experiment, but the footprint of each primitive offered another place to look.",
+      "A Gaussian splat spreads its contribution over an area of the image. If a few of those footprints become extremely large, they can affect many pixels at once. Counting primitives alone gives little indication of how much of a view they influence.",
+      "I started from a textured mesh so I could render known camera poses and compare the trained representation to its source. That choice isolates one part of the reconstruction pipeline. A visually faithful reproduction can still inherit every geometric mistake already present in the mesh.",
+    ],
+    analysis: [
+      "Reading the checkpoints",
+      "The checkpoint explorer reports peak signal-to-noise ratio in decibels and structural similarity on a fixed set of synthetic views. Higher values indicate closer agreement with the reference images under those measures. They do not tell me whether the room is the right size.",
+      "The last two entries represent the same number of optimization steps. Their difference comes from removing oversized primitives after training. Comparing them holds the camera views and the underlying mesh fixed. That makes the result useful for diagnosing the haze.",
+      "It also means the cleaned number is a development observation. I used the views to diagnose a visible problem and looked at them again to evaluate the change. Before choosing a reusable cutoff, I would repeat the comparison on new camera paths and rooms, especially near windows and broad surfaces where a large footprint could be legitimate.",
+    ],
+    next: "walkthroughs",
+  },
+  flarenet: {
+    headline: "FlareNet and the problem of a changing report",
+    opening: [
+      "The question behind our hackathon project",
+      "At Cloudflare’s 2026 Global Intern Hackathon, my team built FlareNet, an emergency dispatch agent. We took inspiration from the strain that flooding in Sudan placed on emergency services. Our team won the event, which brought together more than 240 interns across five cities.",
+      "One product question I keep coming back to is what happens when a new message changes the meaning of an earlier one. A short summary can remove the very detail that makes a report useful. A reader needs to know which facts came from whom, how current they are and what remains unresolved.",
+      "I made the fictional example above for this article to explain that issue. It is a design exercise, separate from the original hackathon build. The messages are prewritten and the annotations are illustrative. The example has no connection to a live service.",
+    ],
+    analysis: [
+      "What I would evaluate next",
+      "A useful test set would include corrections, duplicate reports, old information presented in the present tense and two places with similar names. I would keep the source messages attached to each example and ask independent readers which claims the text actually supports.",
+      "I would score unsupported additions separately from omissions. A concise summary that invents a time is a different failure from a summary that overlooks a later correction. I would also record how often a reviewer can find the exact source of a claim without searching the entire conversation.",
+      "The hackathon result recognizes a team prototype. A field evaluation would need domain experts, representative examples and an agreed process for review. I have no operational response-time measurements or deployment outcomes to report. The design question is still relevant to my other work on agent evaluation and human review.",
+    ],
+    next: "cloudflare-forecasting",
+  },
+};

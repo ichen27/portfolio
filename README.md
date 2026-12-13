@@ -40,6 +40,14 @@ After running the checks above, test forward and backward turns, a contents jump
 
 ## Portfolio evidence and résumé
 
-See [content evidence](docs/content-evidence.md) for experiment scope, source revisions and the media inventory. The five captioned clips live in `public/showcase/`. Check playback on the Understudy, SwingScope, Mei.ai and chess detection pages on desktop and phone. Use the Projects menu to browse by subject and Research for model comparisons.
+See [content evidence](docs/content-evidence.md) for experiment scope, source revisions and the media inventory. The seven captioned clips live in `public/showcase/`. Check playback on the Understudy, SwingScope, Mei.ai, ClearFlow, knowledge base and chess detection pages on desktop and phone. Use the Projects menu to browse by subject and Research for model comparisons.
+
+### Editing an article
+
+Each of the 20 entries at `/work/<slug>/` has a direct `#demo` link and an `#article` link. The catalog in `lib/work.ts` and `lib/showcase.ts` supplies the project summary, technical sections, evidence and sources. In `lib/articles.ts`, add the headline, opening example, analysis and related article using the same slug. Keep the last section explicit about limits and future tests.
+
+Choose a clip in `lib/clips.ts` or register an interactive example in `lib/demos.ts` and `components/project-demo.tsx`. Components in `components/labs/` handle the controls. Keep sample data clearly labeled and pass only public values to the browser. The SwingScope calculator is a separate static example at `/showcase/flight.html`.
+
+After building, run `npm run test:export`. Follow a direct demo link from each index, check the controls and article contents menu, then use the related article link. Try a narrow mobile viewport and both color themes.
 
 The static export includes `public/resume.pdf`. Edit and regenerate it with `python3 scripts/render-resume.py` using ReportLab and licensed Arial regular and bold TrueType fonts. The script defaults to the macOS supplemental font directory. Set `RESUME_FONTS` to a directory containing `Arial.ttf` and `Arial Bold.ttf` on other systems. Check the resulting one-page PDF and links before publishing. The site build reads the checked-in PDF directly.
