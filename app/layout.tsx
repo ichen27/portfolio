@@ -7,5 +7,6 @@ export const metadata: Metadata = {
   openGraph: { title: "Ivan Chen", description: "Research, software development, and a little about me.", type: "website" },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><a className="skip-link" href="#main">Skip to content</a>{children}</body></html>;
+  return <html lang="en" suppressHydrationWarning><body>
+    <script dangerouslySetInnerHTML={{ __html: `try { if (localStorage.getItem("portfolio-theme") === "light") document.documentElement.dataset.theme = "light" } catch {}` }} /><a className="skip-link" href="#main">Skip to content</a>{children}</body></html>;
 }
