@@ -135,3 +135,17 @@ for (const total of runtime.totals) assert(studies.includes(total.estimatedUsd.t
 assert(studies.includes(splat.cleaned_metrics.psnr.toFixed(2)) && studies.includes(splat.cleaned_metrics.ssim.toFixed(4)));
 assert(!studies.includes("NaN") && studies.includes("82.16%"));
 console.log("Homepage, study comparisons, published data and experience navigation verified.");
+
+const book = pageMarkup("book");
+assert(overview.includes('href="/book/"'), "Missing book entry");
+assert(book.includes('href="/"') && book.includes('href="/resume.pdf"'));
+const pages = [...book.matchAll(/<section class="leaf" id="page-(\d+)"[^>]*>/g)];
+assert.deepEqual(pages.map(match => Number(match[1])), Array.from({ length: 12 }, (_, i) => i + 1));
+assert(pages.slice(0, 2).every(([tag]) => !tag.includes("hidden")));
+assert(pages.slice(2).every(([tag]) => tag.includes("hidden") && tag.includes("inert")));
+for (const n of [3, 5, 7, 9, 11]) assert(book.includes(`href="#page-${n}"`), `Missing chapter ${n}`);
+for (const { label, before, after } of methods.rows) {
+  assert(book.includes(`<th scope="row">${label}</th><td>${before.solved}/${before.total}</td><td>${after.solved}/${after.total}</td>`));
+}
+assert(book.includes('href="/work/restaurant-ordering/"') && book.includes('href="/work/cad-kernel/"'));
+console.log("Verified 12 book pages, five chapter jumps, study data and links back to the portfolio.");

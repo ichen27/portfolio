@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="#244735" class="golf" viewBox="0 0 400 246" role="img" aria-label="An illustrated golf green with a red flag among tall pines">
+<defs>
+<g id="iv-fir" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="currentColor">
+<path d="M0 0L-1 -82M-10 -54L-3 -68 -6 -67 0 -85 5 -69 3 -70 8 -61 5 -62 12 -50 3 -54 9 -43 -2 -49 -11 -43 -5 -56Z"/>
+<path d="M0 -63L-15 -35 -8 -38 -18 -23 -4 -30 -11 -19 0 -23 12 -19 9 -25 20 -22 7 -39 14 -35Z"/>
+<path stroke="#faf8eb" fill="none" stroke-width=".8" d="M-1 -67L-4 -61M-1 -55L-8 -47M-2 -46L-9 -39M2 -34L10 -28M-3 -34L-12 -27"/>
+</g>
+<pattern id="iv-grass" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(62)"><path d="M1 0V5" stroke="currentColor" stroke-width=".8"/></pattern>
+<pattern id="iv-seed" width="6" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".75" fill="currentColor"/><circle cx="4" cy="4" r=".48" fill="currentColor"/></pattern>
+</defs>
+<g stroke="currentColor" stroke-linecap="round" fill="none">
+<path opacity=".55" d="M50 122Q110 89 161 103T259 103Q328 90 363 122M85 126Q124 98 201 113T333 115M225 80q9 -5 14 1q6 -6 13 -3M198 68q5 -3 10 1q4 -5 11 -3"/>
+<path d="M16 149Q64 118 124 128C178 138 194 117 246 115Q337 108 388 147Q398 183 331 206Q209 242 80 212Q-5 193 16 149Z" stroke="none" fill="#dce3cb"/>
+<path d="M20 139Q93 110 139 126Q171 141 230 120Q307 94 380 143M56 146Q133 118 204 141M57 157Q137 123 311 136" />
+<path fill="url(#iv-grass)" stroke="none" d="M18 144Q67 112 145 128L110 134Q83 151 18 144M225 123Q337 93 379 148Q333 143 225 123"/>
+</g>
+<g>
+<use href="#iv-fir" transform="translate(76 141) scale(.9 1.1)"/><use href="#iv-fir" transform="translate(49 151) scale(.62 .77)"/>
+<use href="#iv-fir" transform="translate(101 138) scale(.69 .81)"/><use href="#iv-fir" transform="translate(119 134) scale(.53 .59)"/>
+<use href="#iv-fir" transform="translate(296 131) scale(.48 .58)"/><use href="#iv-fir" transform="translate(318 135) scale(.65 .77)"/><use href="#iv-fir" transform="translate(350 144) scale(.87 1.18)"/>
+<use href="#iv-fir" transform="translate(369 146) scale(.54 .67)"/>
+</g>
+<g stroke="currentColor" stroke-linejoin="round" stroke-width="1.15" fill="none">
+<path fill="#faf8eb" d="M31 158C82 152 135 124 210 135C273 143 347 135 363 163Q378 191 279 193C172 196 159 222 74 194Q-2 173 31 158Z"/>
+<path fill="url(#iv-seed)" opacity=".5" stroke="none" d="M31 158C82 152 135 124 210 135Q120 141 111 160Q79 187 234 188Q146 218 74 194Q-2 173 31 158Z"/>
+<path d="M50 163C145 123 164 154 249 143M125 200Q186 192 250 187T357 170M38 188Q90 224 214 205T359 191M114 218Q178 224 300 205M175 226Q217 223 248 219M278 213L303 210"/>
+<path fill="#faf8eb" d="M52 199Q29 178 75 182C116 187 113 193 99 200S101 219 52 199Z"/>
+<path fill="url(#iv-grass)" d="M42 189Q48 179 77 185L99 191Q70 187 42 194Z"/>
+<path fill="#faf8eb" d="M294 152Q310 140 341 150T367 165T330 161Q312 157 294 158Z"/>
+<path d="M297 154Q318 144 345 155M16 165L49 155M337 200L364 192M93 149L120 142M256 153L282 151M162 177L200 174"/>
+<ellipse cx="229" cy="164" rx="8" ry="1.8" fill="currentColor"/>
+<path d="M229 164V41" stroke-width="2.2"/>
+<path d="M230 41C245 40 251 51 280 51L253 61Q245 60 230 64Z" stroke="none" fill="#c94b29"/>
+<path d="M229 164L268 169" stroke-width="1.2"/>
+</g></svg>
