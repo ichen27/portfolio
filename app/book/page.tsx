@@ -112,7 +112,7 @@ export default function BookPage() {
       <div key="teacher" className="print blueprint">
         <div className="running">03 / Robotics <span>Understudy</span></div>
         <h2>4,096 arms</h2>
-        <p>I trained thousands of simulated arms in parallel to learn one move. Pick up a foam golf ball and hold it.</p>
+        <p>I trained a policy to pick up a foam golf ball using thousands of simulated arms in parallel.</p>
         <Print src="/showcase/teacher.jpg" alt="A simulated robot arm grasping the orange ball in MuJoCo" />
         <p>The teacher knew where the ball was. I wanted its student to find it with a camera.</p>
       </div>,
