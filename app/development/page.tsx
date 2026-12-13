@@ -10,7 +10,7 @@ export default function DevelopmentPage() {
         {item.image && <figure className="project-image">
           <Link href={`/work/${item.slug}/`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} />
+            <img loading="lazy" src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} />
           </Link><figcaption>{item.image.caption}</figcaption>
         </figure>}
         <div className="project-copy"><p className="work-meta">{item.area} · {item.status}</p><h2><Link href={`/work/${item.slug}/`}>{item.title}</Link></h2>

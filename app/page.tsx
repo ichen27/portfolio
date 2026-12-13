@@ -1,24 +1,75 @@
 import Link from "next/link";
-import { researchWork } from "@/lib/work";
-import { PortfolioShell } from "@/components/portfolio-shell";
-export default function ResearchPage() {
-  return <PortfolioShell active="Research">
-    <header className="page-intro"><h1>Research</h1>
-      <p>I study how agents fail, where decision models help, and how to build dependable 3D systems. These experiments connect measured results to the larger problems I’m working on.</p>
-    </header>
-    <section id="research" aria-label="Research studies"><span id="work" aria-hidden="true" />
-      <div className="research-list">{researchWork.map(item => <article className="research-row" key={item.slug}>
-        <Link className="research-figure" href={`/work/${item.slug}/`} aria-label={`Read ${item.title}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={item.image!.src} alt={item.image!.alt} width={item.image!.width} height={item.image!.height} />
-        </Link>
-        <div className="research-description">
-          <p className="work-meta">{item.area}</p>
-          <h2><Link href={`/work/${item.slug}/`}>{item.title}</Link></h2>
-          <p className="research-summary">{item.summary}</p><p className="finding">{item.finding}</p>
-          <div className="research-links"><Link href={`/work/${item.slug}/`}>Methods & comparisons →</Link><a href={item.evidence!.download}>Data ↗<span className="sr-only"> for {item.title}</span></a></div>
+import { developmentWork, researchWork } from "@/lib/work";
+import { experience } from "@/lib/experience";
+import { ContactLinks, PortfolioShell } from "@/components/portfolio-shell";
+import { Study } from "@/components/study";
+import { TorusKnot } from "@/components/torus-knot";
+
+const restaurant = developmentWork.find(item => item.slug === "restaurant-ordering")!;
+const demo = restaurant.image!;
+
+export default function HomePage() {
+  return (
+    <PortfolioShell active="Home">
+      <header className="introduction">
+        <div>
+          <h1>I study computer science at Syracuse University.</h1>
+          <p>I design coding challenges for AI agents at <Link href="/work/handshake-benchmarks/">Handshake AI</Link>. I’ve built <Link href="/work/cloudflare-forecasting/">forecasting tools for Cloudflare</Link> and a <Link href="#development">phone ordering demo for my parents’ restaurant</Link>.</p>
+          <ContactLinks />
         </div>
-      </article>)}</div>
-    </section>
-  </PortfolioShell>;
+        <TorusKnot />
+      </header>
+
+      <section id="research">
+        <span id="work" aria-hidden="true" />
+        <div className="section-heading">
+          <h2>Research</h2>
+          <Link href="/research/">All studies →</Link>
+        </div>
+        <Study item={researchWork[0]} />
+      </section>
+
+      <section id="development">
+        <div className="section-heading">
+          <h2>Development</h2>
+          <Link href="/development/">All projects →</Link>
+        </div>
+        <article className="research-row">
+          <div>
+            <p className="work-meta">Far East · Working demo</p>
+            <h3><Link href={`/work/${restaurant.slug}/`}>Taking phone orders at my parents’ restaurant</Link></h3>
+            <p className="finding">I built a voice agent to take orders, check them against the menu, and send them to the kitchen. The demo uses scripted calls and sample orders.</p>
+            <div className="research-links">
+              <Link href={`/work/${restaurant.slug}/`}>See the project →</Link>
+              <a href={restaurant.links![0].href}>Source code ↗</a>
+            </div>
+          </div>
+          <a href={demo.src}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={demo.src} alt={demo.alt} width={demo.width} height={demo.height} loading="lazy" />
+          </a>
+        </article>
+      </section>
+
+      <section id="experience">
+        <div className="section-heading">
+          <h2>Experience</h2>
+          <Link href="/experience/">All roles →</Link>
+        </div>
+        <ul className="roles">
+          {experience.slice(0, 3).map(([company, role, date]) => (
+            <li key={company}><strong>{company}</strong><span>{role}</span><span>{date}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="about">
+        <div className="section-heading">
+          <h2>Outside of work</h2>
+          <Link href="/about/">About me →</Link>
+        </div>
+        <p className="personal">I picked up golf in 2024. Two years later, I was playing off a 15 handicap.</p>
+      </section>
+    </PortfolioShell>
+  );
 }
