@@ -71,7 +71,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
             {slug === "clearflow" && (
               <a href="https://github.com/ichen27/clearflow/releases/latest">Get the Mac app ↗</a>
             )}
-            {slug === "swingscope" && <a href="/showcase/flight.html">Launch simulator ↗</a>}
+            {slug === "swingscope" && <a href="/showcase/flight/">Launch simulator ↗</a>}
             {source && (
               <a href={source.href}>
                 {slug === "slice-os"

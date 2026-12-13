@@ -46,7 +46,7 @@ See [content evidence](docs/content-evidence.md) for experiment scope, source re
 
 Each of the 20 entries at `/work/<slug>/` has a direct `#demo` link and an `#article` link. The catalog in `lib/work.ts` and `lib/showcase.ts` supplies the project summary, technical sections, evidence and sources. In `lib/articles.ts`, add the headline, opening example, analysis and related article using the same slug. Keep the last section explicit about limits and future tests.
 
-Choose a clip in `lib/clips.ts` or register an interactive example in `lib/demos.ts` and `components/project-demo.tsx`. Components in `components/labs/` handle the controls. Keep sample data clearly labeled and pass only public values to the browser. The SwingScope calculator is a separate static example at `/showcase/flight.html`.
+Choose a clip in `lib/clips.ts` or register an interactive example in `lib/demos.ts` and `components/project-demo.tsx`. Components in `components/labs/` handle the controls. Keep sample data clearly labeled and pass only public values to the browser. The SwingScope calculator is a separate static example at `/showcase/flight/`.
 
 After building, run `npm run test:export`. Follow a direct demo link from each index, check the controls and article contents menu, then use the related article link. Try a narrow mobile viewport and both color themes.
 
