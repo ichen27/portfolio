@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PortfolioShell } from "@/components/portfolio-shell";
+import { CompanyLogo } from "@/components/technology";
 import { Award } from "@/components/award";
 import { experience } from "@/lib/experience";
 import { demoLabel } from "@/lib/demos";
@@ -30,7 +31,7 @@ export default function ExperiencePage() {
       <section id="experience" aria-label="Roles" className="experience-list">
         {experience.map(([company, role, date, description]) => (
           <article className="experience" key={company}>
-            <div className="experience-top"><h2>{company}</h2><span className="date">{date}</span></div>
+            <div className="experience-top"><CompanyLogo company={company}/><h2>{company}</h2><span className="date">{date}</span></div>
             <p className="role">{role}</p>
             <p>{description}</p>
             {roleStories[company]?.map(([slug, title]) => (

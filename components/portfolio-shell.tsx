@@ -4,14 +4,15 @@ import { allWork, researchWork, cloudflare } from "@/lib/work";
 import { SiteTools } from "./site-tools";
 
 const tabs = [
-  { label: "Research", href: "/research/" },
   { label: "Projects", href: "/development/" },
+  { label: "Research", href: "/research/" },
   { label: "Experience", href: "/experience/" },
   { label: "About me", href: "/about/" },
 ] as const;
 export type PortfolioTab = typeof tabs[number]["label"];
 
 const destinations = [
+  {title:"Home", href:"/", category:"Page"},
   ...tabs.map(tab => ({ title: tab.label, href: tab.href, category:"Page" })),
   {title:"NeetCode · algorithms and SQL",href:"/#practice",category:"Practice"},
   {title:"Portfolio book",href:"/book/",category:"Page"},
@@ -27,16 +28,11 @@ export function PortfolioShell({ active, children }: { active: PortfolioTab | "H
   return (
     <div className="portfolio-page">
       <header className="site-header">
-        <Link className="brand" href="/" aria-label="Ivan Chen home" aria-current={active === "Home" ? "page" : undefined}>
-          <svg viewBox="0 0 114 28" aria-hidden="true" fill="currentColor">
-            <path d="M0 0h20v5h-7v18h7v5H0v-5h7V5H0zM24 0h6v14h4v6h4v-6h4V0h6v16h-4v6h-4v6h-8v-6h-4v-6h-4zM52 28V6h5V0h14v6h5v22h-6v-9H58v9zm6-15h12V6H58zM81 28V0h6v6h4v5h4v5h4V0h6v28h-6v-5h-4v-5h-4v-5h-4v15z" fillRule="evenodd"/>
-            <path d="M108 22h6v6h-6z" fill="var(--accent)"/>
-          </svg>
-        </Link>
         <nav className="section-tabs" aria-label="Portfolio sections">
+          <Link href="/" aria-label="Ivan Chen home" aria-current={active === "Home" ? "page" : undefined}>Home</Link>
           {tabs.map(tab => (
             <Link key={tab.href} href={tab.href} aria-current={active === tab.label ? "page" : undefined}>
-              {tab.label}
+              {tab.label === "About me" ? "About" : tab.label}
             </Link>
           ))}
         </nav>
@@ -55,9 +51,10 @@ export function ContactLinks() {
   return (
     <div className="contact-links">
       <a href="mailto:ivanzhchen@gmail.com"><Mail size={15}/>Email me</a>
-      <a href="/resume.pdf"><FileText size={15}/>Résumé</a>
-      <a href="https://github.com/ichen27" aria-label="GitHub"><Github size={16}/></a>
-      <a href="https://www.linkedin.com/in/ivanzhchen/" aria-label="LinkedIn"><Linkedin size={16}/></a>
+      <span className="contact-rule" aria-hidden="true"/>
+      <a href="https://github.com/ichen27" aria-label="GitHub" title="GitHub"><Github size={15}/></a>
+      <a href="https://www.linkedin.com/in/ivanzhchen/" aria-label="LinkedIn" title="LinkedIn"><Linkedin size={15}/></a>
+      <a href="/resume.pdf"><FileText size={14}/>Résumé</a>
     </div>
   );
 }

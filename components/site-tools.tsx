@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Moon, Search, Sun, X } from "lucide-react";
+import { ArrowUpRight, Camera, PenLine, Clock3, MapPin, Moon, Search, Sun, X } from "lucide-react";
 
 type Destination = { title: string; href: string; category: string; keywords?: string };
 
@@ -46,10 +46,10 @@ export function SiteTools({ links }: { links: Destination[] }) {
   return (
     <div className="site-tools">
       <button className="search-button" aria-label="Search portfolio" aria-keyshortcuts="Meta+k Control+k" onClick={open}>
-        <Search size={16} /><kbd>⌘ K</kbd>
+        <Search size={14}/><span>Search</span><kbd>⌘K</kbd>
       </button>
       <button className="theme-button" aria-label="Toggle light and dark mode" onClick={toggleTheme}>
-        <Moon className="moon" size={17} /><Sun className="sun" size={18} />
+        <Moon className="moon" size={15} /><Sun className="sun" size={16} />
       </button>
       <dialog ref={dialog} className="site-search" aria-label="Search portfolio"
         onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
@@ -83,13 +83,23 @@ export function SiteTools({ links }: { links: Destination[] }) {
 }
 
 export function Portrait() {
-  const [failed, setFailed] = useState(false);
-  return (
-    <div className="portrait">
-      {failed ? <span aria-hidden>IC</span> :
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src="https://avatars.githubusercontent.com/u/107697782?v=4" alt="Ivan Chen" width="104" height="104"
-          onError={() => setFailed(true)} referrerPolicy="no-referrer" />}
-    </div>
-  );
+  const [photo, setPhoto] = useState(false);
+  const label = photo ? "Show illustration" : "Show photo";
+  return <button className="portrait" aria-label={label} title={label} onClick={()=>setPhoto(!photo)}>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={photo ? "/ivan-chen.png" : "/ivan-ink.webp"} alt="Ivan Chen" width="124" height="124" fetchPriority="high" />
+    <span>{photo?<PenLine size={14}/>:<Camera size={14}/>}</span>
+  </button>;
+}
+
+const eastern = new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
+export function LocationTime() {
+  const [time, setTime] = useState("");
+  useEffect(()=>{
+    const refresh=()=>setTime(eastern.format(new Date()));
+    refresh();
+    const id=setInterval(refresh,1000);
+    return ()=>clearInterval(id);
+  },[]);
+  return <p className="local-time"><MapPin size={13}/> Syracuse, NY <i/><Clock3 size={13}/><span>{time || "Eastern time"}</span></p>;
 }

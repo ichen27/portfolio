@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, ChevronDown, Cloud, Handshake, Layers, MapPin } from "lucide-react";
+import { BookOpen, ChevronDown, ArrowUpRight, FlagTriangleRight } from "lucide-react";
 import benchmarks from "@/public/artifacts/handshake-benchmarks.json";
 import { Award } from "@/components/award";
 import { Practice } from "@/components/practice";
@@ -7,14 +7,16 @@ import { SelectedWork } from "@/components/selected-work";
 import { researchWork } from "@/lib/work";
 import { experience } from "@/lib/experience";
 import { ContactLinks, PortfolioShell } from "@/components/portfolio-shell";
-import { Portrait } from "@/components/site-tools";
+import { LocationTime, Portrait } from "@/components/site-tools";
+import { SkillsSection } from "@/components/skills-section";
+import { CompanyLogo, SkillRows } from "@/components/technology";
 import { Activity } from "@/components/activity";
 import { Study } from "@/components/study";
 
 const roles = [
-  { company: "Cloudflare", icon: Cloud, href: "/work/cloudflare-forecasting/", link: "Forecasting case study" },
-  { company: "Handshake AI", icon: Handshake, href: "/work/handshake-benchmarks/", link: "Benchmark results" },
-  { company: "Slice Consulting", icon: Layers, href: "/work/slice-os/", link: "Inside Slice OS" },
+  { company: "Cloudflare", href: "/work/cloudflare-forecasting/", link: "Forecasting case study" },
+  { company: "Handshake AI", href: "/work/handshake-benchmarks/", link: "Benchmark results" },
+  { company: "Slice Consulting", href: "/work/slice-os/", link: "Inside Slice OS" },
 ];
 export default function HomePage() {
   return (
@@ -22,32 +24,38 @@ export default function HomePage() {
       <header className="profile">
         <Portrait />
         <div className="profile-copy">
-          <div className="profile-name"><h1>Ivan Chen</h1><a href="https://github.com/ichen27">@ichen27</a></div>
-          <p><MapPin size={14}/>Syracuse University · CS ’27</p>
-          <ContactLinks />
+          <h1>Ivan Chen <FlagTriangleRight aria-hidden="true" size={18}/></h1>
+          <a className="handle" href="https://github.com/ichen27">@ichen27</a>
+          <p className="building">Building <Link href="/work/slice-os/">Slice OS</Link><span aria-hidden="true"/></p>
+          <LocationTime />
         </div>
-        <Link href="/book/" className="course" aria-label="Open the illustrated portfolio book">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/course.svg" width="168" height="78" alt=""/>
-          <span><BookOpen size={13} />Flip through the book →</span>
-        </Link>
       </header>
       <div className="overview">
-        <Award />
         <ul className="intro-notes">
-          <li>I build <Link href="/work/agent-harnesses/">agent harnesses</Link> and design <Link href="/work/handshake-benchmarks/">coding evaluations</Link> to find out where agents fail.</li>
-          <li>I lead <Link href="/work/slice-os/">Slice OS</Link>, an app launcher for my consulting firm, and train models for <Link href="/work/understudy/">robotics</Link> and <Link href="/work/swingscope/">golf simulation</Link>.</li>
+          <li>I’m a <strong>software engineer</strong> studying computer science at <strong>Syracuse University ’27</strong>.</li>
+          <li>At Handshake AI, I designed <Link href="/work/handshake-benchmarks/">evaluations</Link> for <strong>coding agents</strong>.</li>
+          <li>I build <Link href="/work/agent-harnesses/">agent harnesses</Link> and train vision models for <Link href="/work/understudy/">robotics</Link> and an <Link href="/work/swingscope/">iPhone golf simulator</Link>.</li>
         </ul>
+        <div className="shortcuts">
+          <Award />
+          <Link href="/book/" className="edition">
+            <span className="book-icon"><BookOpen size={21}/></span>
+            <span><strong>Portfolio book</strong><small>12 illustrated pages</small></span>
+            <ArrowUpRight size={16}/>
+          </Link>
+        </div>
+        <ContactLinks />
+        <SkillsSection><SkillRows /></SkillsSection>
         <section id="experience">
-          <div className="section-heading"><h2>Experience</h2><Link href="/experience/">All roles →</Link></div>
+          <div className="section-heading"><h2>Work experience</h2><Link href="/experience/">All roles →</Link></div>
           <div className="role-list">
-            {roles.map(({ company, icon: Icon, href, link }) => {
+            {roles.map(({ company, href, link }) => {
               const [, role, date, description] = experience.find(row => row[0] === company)!;
               return (
                 <details key={company}>
                   <summary>
-                    <span className="emblem"><Icon size={20} /></span>
-                    <span><strong>{company}</strong><small>{role}</small></span>
+                    <CompanyLogo company={company} />
+                    <span><strong>{company}</strong>{date.includes("present") && <span className="current">Current</span>}<small>{role}</small></span>
                     <span className="role-date">{date}</span>
                     <ChevronDown size={15}/>
                   </summary>
@@ -80,8 +88,8 @@ export default function HomePage() {
         </section>
         <section>
           <div className="section-heading"><h2>Engineering practice</h2><a href="https://github.com/ichen27">GitHub ↗</a></div>
-          <Practice />
           <Activity />
+          <Practice />
         </section>
         <section id="about">
           <div className="section-heading"><h2>Outside of work</h2><Link href="/about/">About me →</Link></div>
