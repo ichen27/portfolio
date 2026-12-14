@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://ivanzhchen.com"),
   title: "Ivan Chen",
-  description: "Cloudflare Global Intern Hackathon winner. I build AI products, evaluate coding agents and train vision models for robotics and golf. Syracuse CS, 2027.",
+  description: "Projects and research by Ivan Chen, a computer science student at Syracuse University and winner of the Cloudflare Global Intern Hackathon.",
   openGraph: { title: "Ivan Chen", description: "Agent systems, robotics and product engineering. Cloudflare Global Intern Hackathon winner.", type: "website" },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

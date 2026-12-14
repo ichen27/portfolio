@@ -26,16 +26,11 @@ export default function HomePage() {
         <div className="profile-copy">
           <h1>Ivan Chen <FlagTriangleRight aria-hidden="true" size={18}/></h1>
           <a className="handle" href="https://github.com/ichen27">@ichen27</a>
-          <p className="building">Building <Link href="/work/slice-os/">Slice OS</Link><span aria-hidden="true"/></p>
+          <p className="education">Syracuse University · CS ’27</p>
           <LocationTime />
         </div>
       </header>
       <div className="overview">
-        <ul className="intro-notes">
-          <li>I’m a <strong>software engineer</strong> studying computer science at <strong>Syracuse University ’27</strong>.</li>
-          <li>At Handshake AI, I designed <Link href="/work/handshake-benchmarks/">evaluations</Link> for <strong>coding agents</strong>.</li>
-          <li>I build <Link href="/work/agent-harnesses/">agent harnesses</Link> and train vision models for <Link href="/work/understudy/">robotics</Link> and an <Link href="/work/swingscope/">iPhone golf simulator</Link>.</li>
-        </ul>
         <div className="shortcuts">
           <Award />
           <Link href="/book/" className="edition">
