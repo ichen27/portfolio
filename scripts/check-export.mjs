@@ -115,6 +115,13 @@ const pageMarkup = route => fs.readFileSync(path.join(root,route,"index.html"),"
 const overview = pageMarkup("");
 const studies = pageMarkup("research").split("<main")[1];
 const visibleHome = overview.split("<main")[1];
+assert(overview.includes('aria-label="Ivan Chen home"') && overview.includes('aria-current="page"'));
+assert(visibleHome.includes('aria-label="Show photo"') && visibleHome.includes('src="/ivan-ink.webp"'));
+assert(fs.statSync(path.join(root, "ivan-chen.png")).size > 1000, "Photo toggle requires the original portrait");
+assert(visibleHome.includes('aria-label="Pause skill rows"'));
+assert.equal((visibleHome.match(/<article class="work-row/g) ?? []).length, 4);
+assert.equal((pageMarkup("development").match(/<article class="work-row/g) ?? []).length, 13);
+assert(visibleHome.includes('class="months"'), "Contribution grid needs month labels");
 const sliceStudy = pageMarkup("work/slice-os").split('<article class="case-study">')[1];
 const launcher = sliceStudy.match(/<section id="demo".*?<\/section>/s)?.[0];
 assert(launcher && launcher.includes('aria-label="Search apps"'), "Slice OS must open on the launcher");

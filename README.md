@@ -12,7 +12,9 @@ npm run build
 npm run test:export
 ```
 
-The homepage pairs a short profile with the FlareNet hackathon win, expandable roles, four selected projects, agent evaluations, coding practice and a personal note. The portrait loads from Ivan’s public GitHub profile and falls back to initials. The theme switch saves the reader’s preference on this device. Press ⌘K or Ctrl+K to search by title, topic or URL keyword, then use the arrow keys and Enter to open a result.
+The homepage pairs a short profile with the FlareNet hackathon win, expandable roles, four selected projects, agent evaluations, coding practice and a personal note. Select the illustrated portrait to see Ivan’s original GitHub photo. Both images are hosted locally. The skill rows have a pause button and become static lists when reduced motion is enabled. The theme switch saves the reader’s preference on this device. Press ⌘K or Ctrl+K to search by title, topic or URL keyword, then use the arrow keys and Enter to open a result.
+
+The site serves [Figtree](https://github.com/erikdkennedy/figtree) locally under the [SIL Open Font License](public/figtree-license.txt). Brand marks come from [Simple Icons](https://simpleicons.org/) under CC0 and the original Slice OS assets. Trademarks belong to their respective owners.
 
 The contribution calendar uses a dated public snapshot in `lib/activity.json`. Run `node scripts/update-activity.mjs` from the project root to refresh it before building. The script verifies the date range and total against GitHub before writing. The build itself needs no GitHub connection.
 

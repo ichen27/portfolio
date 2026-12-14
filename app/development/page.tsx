@@ -1,5 +1,4 @@
-import { demoLabel } from "@/lib/demos";
-import Link from "next/link";
+import { ProjectRow } from "@/components/selected-work";
 import { projectGroups, getWork } from "@/lib/work";
 import { PortfolioShell } from "@/components/portfolio-shell";
 export const metadata = { title: "Projects — Ivan Chen" };
@@ -22,42 +21,9 @@ export default function DevelopmentPage() {
             <div className="section-heading">
               <h2>{group.title}</h2>
             </div>
-            {group.slugs.map(getWork).map((item) => {
-              const href = "/work/" + item.slug + "/";
-              const preview =
-                item.slug === "understudy"
-                  ? "/showcase/teacher.jpg"
-                  : item.slug === "swingscope"
-                    ? "/showcase/golf.jpg"
-                    : item.image?.src;
-              return (
-                <article className="project-entry" key={item.slug}>
-                  {preview && (
-                    <Link href={href + "#demo"} className="project-image" aria-label={item.title}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img loading="lazy" src={preview} alt="" />
-                    </Link>
-                  )}
-                  <div className="project-copy">
-                    <p className="work-meta">
-                      {item.area} · {item.status}
-                    </p>
-                    <h3>
-                      <Link href={href}>{item.title}</Link>
-                    </h3>
-                    <p>{item.summary}</p>
-                    <div className="project-actions">
-                      <Link href={href}>
-                        Read article →<span className="sr-only"> {item.title}</span>
-                      </Link>
-                      <Link href={href + "#demo"}>
-                        {demoLabel(item.slug)} ↗<span className="sr-only"> {item.title}</span>
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+            <div className="work-list">
+              {group.slugs.map(getWork).map(item => <ProjectRow key={item.slug} item={item} />)}
+            </div>
           </section>
         ))}
       </div>
