@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BookOpen, Github, Linkedin, Mail, FileText } from "lucide-react";
-import { allWork, researchWork, cloudflare } from "@/lib/work";
+import { selectedProjects, researchWork, cloudflare, developmentWork } from "@/lib/work";
 import { SiteTools } from "./site-tools";
 
 const tabs = [
@@ -11,6 +11,7 @@ const tabs = [
 ] as const;
 export type PortfolioTab = typeof tabs[number]["label"];
 
+const searchWork = Array.from(new Set([...selectedProjects, ...researchWork, ...cloudflare, ...developmentWork]));
 const destinations = [
   {title:"Home", href:"/", category:"Page"},
   ...tabs.map(tab => ({ title: tab.label, href: tab.href, category:"Page" })),
@@ -18,7 +19,7 @@ const destinations = [
   {title:"Portfolio book",href:"/book/",category:"Page"},
   {title:"Résumé",href:"/resume.pdf",category:"PDF"},
   {title:"Email Ivan",href:"mailto:ivanzhchen@gmail.com",category:"Contact"},
-  ...allWork.map(item => ({
+  ...searchWork.map(item => ({
     title: item.title, keywords: [item.area, item.summary, item.status].join(" "), href: "/work/" + item.slug + "/",
     category: researchWork.includes(item) ? "Research" : cloudflare.includes(item) ? "Cloudflare" : "Project",
   })),

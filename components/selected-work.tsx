@@ -1,17 +1,15 @@
 import Link from "next/link";
 import { ArrowUpRight, Github, Play } from "lucide-react";
 import { demoLabel } from "@/lib/demos";
-import { getWork, type Work } from "@/lib/work";
+import { selectedProjects, type Work } from "@/lib/work";
 import { Technologies } from "./technology";
-
-const selected = ["slice-os","agent-harnesses","understudy","swingscope"];
 
 const tech: Record<string, string[]> = {
   "slice-os":["TypeScript","React","Cloudflare","MCP"],
   "agent-harnesses":["Node.js","Git","GitHub Actions"],
   "understudy":["Python","PyTorch","MuJoCo","PPO"],
   "swingscope":["Swift","Python","PyTorch","Core ML"],
-  "restaurant-ordering":["Twilio","PostgreSQL","Voice"],
+  "restaurant-ordering":["TypeScript","Twilio","PostgreSQL"],
   "knowledge-base":["Go","Markdown","MCP"],
   "vision-training":["YOLO","Python","OpenCV"],
   "cad-application":["Rust","WebGL","C++"],
@@ -22,9 +20,10 @@ const tech: Record<string, string[]> = {
   "walkthroughs":["3D","Spatial capture"],
 };
 const copy: Record<string,string> = {
+  "restaurant-ordering":"A voice agent for my parents’ restaurant. The demo follows a scripted phone order through menu validation and into the kitchen queue.",
   "slice-os":"An app launcher I built for Slice Consulting. Members create tools with AI, preview changes and share apps with the firm.",
   "agent-harnesses":"A maintenance agent that checks its own fixes. A regression test has to fail on the original code and pass on the patch.",
-  "understudy":"I trained a policy on 4,096 simulated arms. A vision model held the ball in two of three live-camera trials on the real arm.",
+  "understudy":"I trained a policy on 4,096 simulated arms. Guided by a wrist camera and a vision model, the real arm lifted and held a ball in two of three trials.",
   "swingscope":"An iPhone golf simulator. I trained the ball detector on 4,342 synthetic clips and deployed it with Core ML.",
 };
 const previews: Record<string,[string,string]> = {
@@ -64,5 +63,5 @@ export function ProjectRow({item}:{item:Work}) {
 }
 
 export function SelectedWork() {
-  return <div className="work-list">{selected.map(slug=><ProjectRow key={slug} item={getWork(slug)}/>)}</div>;
+  return <div className="work-list">{selectedProjects.map(item=><ProjectRow key={item.slug} item={item}/>)}</div>;
 }
