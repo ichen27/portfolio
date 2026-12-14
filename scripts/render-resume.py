@@ -56,9 +56,9 @@ def entry(title, role, date, *bullets, url=None):
         line("•", size=10, color=accent)
         for row in simpleSplit(bullet, "Regular", 10, right - left - 11):
             line(row, left + 11, 10)
-            y -= 12.7
+            y -= 13.4
         y -= 1
-    y -= 5
+    y -= 7
 
 
 line("Ivan Chen", size=25, face="Bold")
@@ -91,11 +91,8 @@ entry("TalkMeUp AI", "Software Engineering Intern", "May – Aug 2025",
       "Led six engineers in refactoring the platform for real-time AI interactions. Built a conversational agent with tool use, retrieval, memory and multi-step reasoning.")
 section("Selected projects and research")
 base = "https://github.com/ichen27/"
-entry("Nightshift", "Coding agent harness", "Node.js, GitHub Actions",
-      "Separated patch generation from merge decisions. Checked new regression tests against the original code, compared test counts and verified 115 tests across four suites. A supervised run opened a pull request for review.",
-      url=base+"nightshift")
 entry("Understudy", "Sim-to-real robotics", "Python, Isaac Lab, MuJoCo",
-      "Trained a reinforcement learning policy with 4,096 parallel simulated arms and distilled it into vision policies with DAgger. A student lifted and held a ball in two of three recorded live-camera attempts on a physical arm.",
+      "Trained a policy with reinforcement learning on 4,096 simulated arms and distilled it into a vision model with DAgger. Guided by the model and a wrist camera, the physical arm lifted and held a ball in two of three trials.",
       url=base+"physical-ai-research")
 entry("SwingScope", "Golf launch monitor for iPhone", "PyTorch, Swift, Core ML",
       "Fine-tuned a ball detector on 239,909 patches from 4,342 synthetic clips. In a separate study of 274 virtual-range shots with recorded spin, reduced mean carry error from 6.88 to 1.65 yards by fitting the flight model.",

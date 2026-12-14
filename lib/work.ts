@@ -860,9 +860,10 @@ export function getWork(slug: string): Work {
   return item;
 }
 export const researchWork = ["handshake-benchmarks","understudy","swingscope","decision-models","vision-training","cad-kernel","spatial-capture"].map(getWork);
+export const selectedProjects = ["understudy", "swingscope", "restaurant-ordering", "slice-os"].map(getWork);
 export const projectGroups = [
-  { title: "Agent systems & products", slugs: ["slice-os", "agent-harnesses", "restaurant-ordering", "knowledge-base"] },
+  { title: "Agent systems & products", slugs: ["slice-os", "restaurant-ordering", "knowledge-base"] },
   { title: "Machine learning & robotics", slugs: ["understudy", "swingscope", "vision-training"] },
-  { title: "Applications & developer tools", slugs: ["clearflow","cusesublets","cad-application","launcher","messaging","walkthroughs"] },
+  { title: "Applications & developer tools", slugs: ["clearflow","cusesublets","cad-application","launcher","messaging","walkthroughs","agent-harnesses"] },
 ];
 export const developmentWork = projectGroups.flatMap(group => group.slugs.map(getWork));

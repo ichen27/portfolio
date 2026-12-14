@@ -147,7 +147,12 @@ assert(visibleHome.includes("Winner · 2026") && visibleHome.includes('href="/wo
 assert(pageMarkup("experience").includes("240 interns across five cities"));
 assert(visibleHome.includes("125 problems solved") && visibleHome.includes("NeetCode 250 · 58 solved"));
 assert(visibleHome.includes(benchmark.tasks+" archived tasks · "+benchmark.attempts+" attempts · "+benchmark.solved+" solves"));
-for (const slug of ["slice-os","agent-harnesses","understudy","swingscope","restaurant-ordering","clearflow"]) {
+const featured = ["understudy", "swingscope", "restaurant-ordering", "slice-os"];
+const projectRows = html => Array.from(html.matchAll(/<h3><a href="\/work\/([^/]+)\/"/g), match => match[1]);
+assert.deepEqual(projectRows(visibleHome.split('id="development"')[1].split("</section>")[0]), featured);
+assert(!visibleHome.includes("agent-harnesses"), "Nightshift belongs in the full project index");
+assert.equal(projectRows(pageMarkup("development")).at(-1), "agent-harnesses");
+for (const slug of [...featured,"clearflow"]) {
   assert(visibleHome.includes(`href="/work/${slug}/"`), `Missing selected project: ${slug}`);
   assert(development.split("<main")[1].includes(`href="/work/${slug}/"`));
 }

@@ -63,9 +63,6 @@ export default function HomePage() {
         <section id="development">
           <div className="section-heading"><h2>Selected projects</h2><Link href="/development/">All projects →</Link></div>
           <SelectedWork />
-          <Link className="more-work" href="/work/restaurant-ordering/">
-            <strong>Mei.ai</strong><span>Watch a voice agent turn a call into a kitchen ticket for my parents’ restaurant.</span><span>→</span>
-          </Link>
           <Link className="more-work" href="/work/clearflow/">
             <strong>ClearFlow</strong><span>Local speech recognition and dictation for macOS.</span><span>→</span>
           </Link>
