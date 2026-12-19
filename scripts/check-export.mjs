@@ -24,19 +24,6 @@ for (const file of htmlFiles) {
   }
 }
 const home=fs.readFileSync(path.join(root,"index.html"),"utf8");
-const dialog = home.match(/<dialog[^>]*class="site-search"[^>]*>([\s\S]*?)<\/dialog>/)?.[1];
-assert(dialog, "Homepage search must render");
-const destinations = Array.from(dialog.matchAll(/<a href="(\/work\/([^/]+)\/)"[^>]*><span>([^<]+)<\/span><small>([^<]+)<\/small>/g),
-  ([, href, slug, title, category]) => ({ href, slug, title, category }));
-assert.equal(new Set(destinations.map(link => link.href)).size, 20);
-for (const link of destinations) {
-  for (const query of [link.href, link.slug, link.slug.replaceAll("-", " "), link.title.toUpperCase()]) {
-    assert(filterDestinations(destinations, query).includes(link), "Missing search match for " + query);
-  }
-}
-const sample = [{ title: "Slice OS", category: "Project", keywords: "Collaboration", href: "/work/slice-os/" }];
-assert.deepEqual(filterDestinations(sample, "project COLLABORATION slice-os"), sample);
-assert.deepEqual(filterDestinations(sample, "missing project"), []);
 assert(home.includes("Ivan Chen") && home.includes('id="research"'));
 assert(!home.includes("Available for Summer 2026"), "Stale availability must be removed");
 assert.equal(fs.readFileSync("public/artifacts/chess-training.csv","utf8").trim().split("\n").length,62);
@@ -198,6 +185,17 @@ assert.equal(overview.match(/<details>/g)?.length, 3);
 for (const slug of fs.readdirSync(path.join(root, "work"))) {
   assert(dialog.includes(`href="/work/${slug}/"`), `Missing search entry for ${slug}`);
 }
+const destinations = Array.from(dialog.matchAll(/<a href="(\/work\/([^/]+)\/)"[^>]*><span>([^<]+)<\/span><small>([^<]+)<\/small>/g),
+  ([, href, slug, title, category]) => ({ href, slug, title, category }));
+assert.equal(new Set(destinations.map(link => link.href)).size, 20);
+for (const link of destinations) {
+  for (const query of [link.href, link.slug, link.slug.replaceAll("-", " "), link.title.toUpperCase()]) {
+    assert(filterDestinations(destinations, query).includes(link), "Missing search match for " + query);
+  }
+}
+const sample = [{ title: "Slice OS", category: "Project", keywords: "Collaboration", href: "/work/slice-os/" }];
+assert.deepEqual(filterDestinations(sample, "project COLLABORATION slice-os"), sample);
+assert.deepEqual(filterDestinations(sample, "missing project"), []);
 const projectIndex = pageMarkup("development").split("<main")[1];
 let experiments = 0;
 for (const slug of fs.readdirSync(path.join(root,"work"))) {
