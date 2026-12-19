@@ -1,5 +1,6 @@
 "use client";
 
+import { filterDestinations } from "@/lib/search.mjs";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Camera, PenLine, Clock3, MapPin, Moon, Search, Sun, X } from "lucide-react";
 
@@ -10,11 +11,7 @@ export function SiteTools({ links }: { links: Destination[] }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const list = useRef<HTMLDivElement>(null);
-  const terms = query.trim().toLowerCase().split(/\s+/);
-  const results = links.filter(link => {
-    const text = [link.title, link.category, link.keywords, link.href.replaceAll("-", " ")].join(" ").toLowerCase();
-    return terms.every(term => text.includes(term));
-  });
+  const results: Destination[] = filterDestinations(links, query);
 
   function open() {
     setQuery("");
